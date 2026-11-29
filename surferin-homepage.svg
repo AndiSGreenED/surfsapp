@@ -3,14 +3,17 @@
      xmlns:xlink="http://www.w3.org/1999/xlink"
      width="512" height="426" viewBox="0 0 512 426">
   <defs>
-    <mask id="transparent-gap" maskUnits="userSpaceOnUse" maskContentUnits="userSpaceOnUse">
+    <mask id="transparent-gaps" maskUnits="userSpaceOnUse" maskContentUnits="userSpaceOnUse">
       <rect x="0" y="0" width="512" height="426" fill="#fff"/>
+      <!-- The white surfboard opening remains untouched. -->
       <path d="M 228 327 L 317 339 L 318 355 L 228 339 Z" fill="#000"/>
+      <!-- Remove the white opening between the surfer's legs. -->
+      <path d="M 254.4 208.6 L 262.1 208.9 L 267 211.3 L 271.5 215.4 L 276.4 224.6 L 277.2 232.7 L 274.8 236.4 L 259.3 251.4 L 232.7 269.7 L 228.2 275.5 L 229.5 280.9 L 257.6 286.7 L 249.9 282 L 242.9 275.8 L 242.1 271.8 L 244.6 270.4 L 247.8 270.8 L 255.2 274.1 L 267.8 284.3 L 282.5 291.8 L 289.1 286.4 L 294.8 279.2 L 306.6 257.5 L 314 250.7 L 322.6 244.9 L 294 242.6 L 275.2 237.5 L 278.5 232.4 L 278.5 227.6 L 273.6 216.4 L 271.1 215 L 272.3 215 L 270.7 213 L 265 209.3 L 260.9 208.2 Z" fill="#000"/>
     </mask>
   </defs>
   <image href="surferin.webp?v=2"
          xlink:href="surferin.webp?v=2"
          x="0" y="0" width="512" height="426"
          preserveAspectRatio="none"
-         mask="url(#transparent-gap)"/>
+         mask="url(#transparent-gaps)"/>
 </svg>
