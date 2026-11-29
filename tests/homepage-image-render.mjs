@@ -65,6 +65,20 @@ try {
         `${viewport.label}: ${item.selector} has no decoded image dimensions`);
       assert.ok(state.width > 20 && state.height > 20,
         `${viewport.label}: ${item.selector} has no visible layout size`);
+
+      const expectedWidth = item.selector === ".surf-art"
+        ? (viewport.width <= 560
+            ? Math.min(viewport.width * 0.266, 142.5)
+            : Math.min(viewport.width * 0.19, 180.5))
+        : item.selector === ".wing-art"
+          ? (viewport.width <= 560
+              ? Math.min(viewport.width * 0.28, 150)
+              : Math.min(viewport.width * 0.22, 205))
+          : (viewport.width <= 560
+              ? Math.min(viewport.width * 0.28, 150)
+              : Math.min(viewport.width * 0.20, 170));
+      assert.ok(Math.abs(state.width - expectedWidth) <= 0.75,
+        `${viewport.label}: ${item.selector} width ${state.width.toFixed(2)}px does not match expected ${expectedWidth.toFixed(2)}px`);
       assert.ok(
         state.standardMask.includes(item.mask) || state.webkitMask.includes(item.mask),
         `${viewport.label}: ${item.selector} has no CSS alpha mask`,
