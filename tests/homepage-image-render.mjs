@@ -6,6 +6,7 @@ const baseUrl = process.env.BASE_URL ?? "http://127.0.0.1:4173/";
 const images = [
   { selector: ".wing-art", mask: "wingfoiler-mask.svg" },
   { selector: ".surf-art", mask: "surferin-mask.svg" },
+  { selector: ".icon", mask: "symbol-hand-gap-mask.svg", symbolGap: true },
 ];
 
 function opaquePixels(buffer) {
@@ -15,6 +16,13 @@ function opaquePixels(buffer) {
     if (png.data[i] >= 240) count += 1;
   }
   return count;
+}
+
+function alphaAt(buffer, sourceX, sourceY, sourceSize = 1024) {
+  const png = PNG.sync.read(buffer);
+  const x = Math.min(png.width - 1, Math.floor(sourceX * png.width / sourceSize));
+  const y = Math.min(png.height - 1, Math.floor(sourceY * png.height / sourceSize));
+  return png.data[(y * png.width + x) * 4 + 3];
 }
 
 const browser = await chromium.launch({ headless: true });
@@ -37,10 +45,7 @@ try {
 
     for (const item of images) {
       const image = page.locator(item.selector);
-      await image.evaluate(async (element) => {
-        await element.decode();
-      });
-
+      await image.evaluate(async (element) => { await element.decode(); });
       const state = await image.evaluate((element) => {
         const style = getComputedStyle(element);
         const box = element.getBoundingClientRect();
@@ -73,16 +78,44 @@ try {
         `${viewport.label}: ${item.mask} returned ${assetResponses.get(item.mask) ?? "no response"}`);
 
       await image.evaluate((element) => { element.style.filter = "none"; });
-      const masked = opaquePixels(await image.screenshot({ omitBackground: true }));
-      await image.evaluate((element) => {
+      const maskedBuffer = await image.screenshot({ omitBackground: true });
+      const masked = opaquePixels(maskedBuffer);
+      const unmaskedBuffer = await image.evaluate((element) => {
         element.style.maskImage = "none";
         element.style.webkitMaskImage = "none";
-      });
-      const unmasked = opaquePixels(await image.screenshot({ omitBackground: true }));
+      }).then(() => image.screenshot({ omitBackground: true })).then(async (buffer) => buffer);
+      const unmasked = opaquePixels(unmaskedBuffer);
 
       assert.ok(masked > 100, `${viewport.label}: ${item.selector} rendered no visible artwork`);
       assert.ok(unmasked > masked,
         `${viewport.label}: ${item.mask} did not remove any opaque pixels from the artwork (masked=${masked}, unmasked=${unmasked})`);
+
+      if (item.symbolGap) {
+        const source = await page.evaluate(async () => {
+          const image = new Image();
+          image.src = "symbol.png?v=3";
+          await image.decode();
+          const canvas = document.createElement("canvas");
+          canvas.width = image.naturalWidth;
+          canvas.height = image.naturalHeight;
+          const context = canvas.getContext("2d", { willReadFrequently: true });
+          context.drawImage(image, 0, 0);
+          const data = context.getImageData(0, 0, canvas.width, canvas.height).data;
+          const read = (x, y) => {
+            const i = (y * canvas.width + x) * 4;
+            return { r:data[i], g:data[i+1], b:data[i+2], a:data[i+3] };
+          };
+          return { gap:read(520,480), sail:read(500,360) };
+        });
+        assert.ok(source.gap.r > 225 && source.gap.g > 225 && source.gap.b > 225 && source.gap.a > 200,
+          "The selected between-hands source pixel is not opaque white");
+        assert.ok(source.sail.r > 225 && source.sail.g > 225 && source.sail.b > 225 && source.sail.a > 200,
+          "The reference sail-window pixel is not opaque white");
+        assert.ok(alphaAt(maskedBuffer,520,480) < 40,
+          `${viewport.label}: white between-hands gap is still visible`);
+        assert.ok(alphaAt(maskedBuffer,500,360) > 200,
+          `${viewport.label}: white sail window was incorrectly removed`);
+      }
 
       console.log(
         `PASS ${viewport.label} ${item.selector}: ${state.naturalWidth}x${state.naturalHeight}, ${masked} visible opaque pixels after mask, ${unmasked - masked} pixels removed by mask`,
