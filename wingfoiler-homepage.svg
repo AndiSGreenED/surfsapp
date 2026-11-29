@@ -8,8 +8,8 @@
       <path d="M 814 406 L 794 410 L 793 405 L 791 412 L 765 427 L 718 431 L 704 454 L 670 489 L 665 504 L 690 520 L 702 516 L 715 503 L 759 432 Z" fill="#000"/>
     </mask>
   </defs>
-  <image href="wingfoiler.webp?v=2"
-         xlink:href="wingfoiler.webp?v=2"
+  <image href="https://andisgreened.github.io/surfsapp/wingfoiler.webp?v=2"
+         xlink:href="https://andisgreened.github.io/surfsapp/wingfoiler.webp?v=2"
          x="0" y="0" width="1536" height="1024"
          preserveAspectRatio="none"
          mask="url(#transparent-leg-gap)"/>
