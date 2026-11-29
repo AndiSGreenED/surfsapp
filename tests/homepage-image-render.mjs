@@ -37,6 +37,7 @@ try {
         const { data } = context.getImageData(0, 0, canvas.width, canvas.height);
         const seen = new Uint8Array(canvas.width * canvas.height);
         const result = [];
+        let targetPixels = null;
         for (let y = 0; y < canvas.height; y++) {
           for (let x = 0; x < canvas.width; x++) {
             const start = y * canvas.width + x;
@@ -44,10 +45,12 @@ try {
             if (seen[start] || data[p + 3] < 128 ||
                 data[p] < 225 || data[p + 1] < 225 || data[p + 2] < 225) continue;
             const queue = [start];
+            const componentPixels = [];
             seen[start] = 1;
             let minX=x,maxX=x,minY=y,maxY=y,count=0;
             while(queue.length) {
-              const index=queue.pop(), px=index%canvas.width, py=Math.floor(index/canvas.width), pi=index*4;
+              const index=queue.pop(), px=index%canvas.width, py=Math.floor(index/canvas.width);
+              componentPixels.push(index);
               count++; minX=Math.min(minX,px); maxX=Math.max(maxX,px); minY=Math.min(minY,py); maxY=Math.max(maxY,py);
               for(const [nx,ny] of [[px-1,py],[px+1,py],[px,py-1],[px,py+1]]) {
                 if(nx<0||ny<0||nx>=canvas.width||ny>=canvas.height) continue;
@@ -57,11 +60,29 @@ try {
               }
             }
             if(count>=4) result.push({count,minX,minY,maxX,maxY});
+            if(src==="symbol.png" && minX===496 && minY===465 && maxX===635 && maxY===548) targetPixels = componentPixels;
           }
         }
-        return result.sort((a,b)=>b.count-a.count).slice(0,80);
+        let targetPath = "";
+        if(targetPixels) {
+          const membership = new Uint8Array(canvas.width * canvas.height);
+          for(const index of targetPixels) membership[index] = 1;
+          const rectangles = [];
+          for(let py=0;py<canvas.height;py++) {
+            let px=0;
+            while(px<canvas.width) {
+              if(!membership[py*canvas.width+px]) { px++; continue; }
+              const x0=px;
+              while(px<canvas.width && membership[py*canvas.width+px]) px++;
+              rectangles.push({x:x0,y:py,width:px-x0});
+            }
+          }
+          targetPath = rectangles.map(r=>"M"+r.x+" "+r.y+"h"+r.width+"v1h-"+r.width+"Z").join("");
+        }
+        return {components:result.sort((a,b)=>b.count-a.count).slice(0,80),targetPath};
       }, asset);
-      console.log("WHITE_COMPONENTS", asset, JSON.stringify(components));
+      console.log("WHITE_COMPONENTS", asset, JSON.stringify(components.components));
+      if(asset==="symbol.png") console.log("TARGET_GAP_PATH",components.targetPath);
     }
     await page.close();
   }
