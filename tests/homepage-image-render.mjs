@@ -33,6 +33,7 @@ try {
     });
 
     await page.goto(baseUrl, { waitUntil: "domcontentloaded" });
+    await page.addStyleTag({ content: "html,body,main,.hero-visual{background:transparent!important;background-image:none!important}" });
 
     for (const item of images) {
       const image = page.locator(item.selector);
@@ -81,7 +82,7 @@ try {
 
       assert.ok(masked > 100, `${viewport.label}: ${item.selector} rendered no visible artwork`);
       assert.ok(unmasked > masked,
-        `${viewport.label}: ${item.mask} did not remove any opaque pixels from the artwork`);
+        `${viewport.label}: ${item.mask} did not remove any opaque pixels from the artwork (masked=${masked}, unmasked=${unmasked})`);
 
       console.log(
         `PASS ${viewport.label} ${item.selector}: ${state.naturalWidth}x${state.naturalHeight}, ${masked} visible opaque pixels after mask, ${unmasked - masked} pixels removed by mask`,
