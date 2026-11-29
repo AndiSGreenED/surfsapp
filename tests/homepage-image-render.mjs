@@ -19,6 +19,53 @@ function opaquePixels(buffer) {
 
 const browser = await chromium.launch({ headless: true });
 try {
+
+  // Diagnostic: locate opaque near-white regions in the original artwork.
+  {
+    const page = await browser.newPage();
+    await page.goto(baseUrl, { waitUntil: "domcontentloaded" });
+    for (const asset of ["wingfoiler.webp", "surferin.webp"]) {
+      const components = await page.evaluate(async (src) => {
+        const image = new Image();
+        image.src = src;
+        await image.decode();
+        const canvas = document.createElement("canvas");
+        canvas.width = image.naturalWidth;
+        canvas.height = image.naturalHeight;
+        const context = canvas.getContext("2d", { willReadFrequently: true });
+        context.drawImage(image, 0, 0);
+        const { data } = context.getImageData(0, 0, canvas.width, canvas.height);
+        const seen = new Uint8Array(canvas.width * canvas.height);
+        const result = [];
+        for (let y = 0; y < canvas.height; y++) {
+          for (let x = 0; x < canvas.width; x++) {
+            const start = y * canvas.width + x;
+            const p = start * 4;
+            if (seen[start] || data[p + 3] < 128 ||
+                data[p] < 225 || data[p + 1] < 225 || data[p + 2] < 225) continue;
+            const queue = [start];
+            seen[start] = 1;
+            let minX=x,maxX=x,minY=y,maxY=y,count=0;
+            while(queue.length) {
+              const index=queue.pop(), px=index%canvas.width, py=Math.floor(index/canvas.width), pi=index*4;
+              count++; minX=Math.min(minX,px); maxX=Math.max(maxX,px); minY=Math.min(minY,py); maxY=Math.max(maxY,py);
+              for(const [nx,ny] of [[px-1,py],[px+1,py],[px,py-1],[px,py+1]]) {
+                if(nx<0||ny<0||nx>=canvas.width||ny>=canvas.height) continue;
+                const ni=ny*canvas.width+nx, qi=ni*4;
+                if(seen[ni]||data[qi+3]<128||data[qi]<225||data[qi+1]<225||data[qi+2]<225) continue;
+                seen[ni]=1; queue.push(ni);
+              }
+            }
+            if(count>=4) result.push({count,minX,minY,maxX,maxY});
+          }
+        }
+        return result.sort((a,b)=>b.count-a.count).slice(0,80);
+      }, asset);
+      console.log("WHITE_COMPONENTS", asset, JSON.stringify(components));
+    }
+    await page.close();
+  }
+
   for (const viewport of [
     { width: 1440, height: 1000, label: "desktop" },
     { width: 390, height: 844, label: "mobile" },
