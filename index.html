@@ -6,7 +6,7 @@
 <title>SurfsApp: Windsurfen, Wingen und Surfen</title>
 <meta name="description" content="SurfsApp für Windsurfen, Wingen und Surfen auf der Garmin Uhr. Bedienungsanleitungen, Web App und Werkzeuge.">
 <link rel="icon" href="favicon.png?v=3">
-<meta name="surfsapp-build" content="0.25.26">
+<meta name="surfsapp-build" content="0.25.27">
 <style>
 *{box-sizing:border-box}
 body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#fff;background:linear-gradient(160deg,#04122b 0%,#06306b 55%,#0a5cc9 100%);min-height:100vh;display:flex;flex-direction:column}
@@ -15,7 +15,11 @@ main{flex:1;width:100%;max-width:900px;margin:0 auto;padding:3.5rem 1.4rem 2.5re
 .language-switch button{min-width:42px;padding:7px 10px;border:0;border-radius:999px;background:transparent;color:#d7e8ff;font:600 .85rem system-ui,-apple-system,"Segoe UI",sans-serif;cursor:pointer}
 .language-switch button[aria-pressed="true"]{background:#fff;color:#06306b}
 .language-switch button:focus-visible{outline:2px solid #fff;outline-offset:3px}
-.icon{width:170px;height:170px;object-fit:contain;filter:drop-shadow(0 14px 22px rgba(0,0,0,.45))}
+.hero-visual{display:flex;align-items:center;justify-content:center;gap:clamp(8px,2vw,22px);margin:0 auto 1rem}
+.hero-visual img{display:block;object-fit:contain;filter:drop-shadow(0 14px 22px rgba(0,0,0,.38))}
+.hero-visual .wing-art{width:min(15vw,145px);height:auto;transform:translateY(16px)}
+.hero-visual .icon{width:min(20vw,170px);height:auto}
+.hero-visual .surf-art{width:min(15vw,145px);height:auto;transform:translateY(16px)}
 h1{font-size:3rem;margin:1rem 0 .2rem;letter-spacing:.5px}
 .tag{font-size:1.2rem;color:#a8cbff;margin:0 0 2.4rem}
 h2.section-title{text-align:left;font-size:1.35rem;margin:2rem 0 .85rem;color:#fff}
@@ -28,7 +32,7 @@ a.card:hover{background:rgba(255,255,255,.17);transform:translateY(-2px)}
 .support strong{color:#fff}
 .support a{color:#fff;font-weight:700}
 footer{text-align:center;padding:1.2rem;color:#8fb2e6;font-size:.85rem}
-@media(max-width:560px){main{padding:4.2rem 1rem 2rem}.icon{width:140px;height:140px}h1{font-size:2.5rem}.tag{font-size:1.05rem}}
+@media(max-width:560px){main{padding:4.2rem 1rem 2rem}.hero-visual{gap:8px}.hero-visual .wing-art{width:24vw;transform:translateY(11px)}.hero-visual .icon{width:27vw}.hero-visual .surf-art{width:24vw;transform:translateY(11px)}h1{font-size:2.5rem}.tag{font-size:1.05rem}}
 </style>
 </head>
 <body>
@@ -37,7 +41,11 @@ footer{text-align:center;padding:1.2rem;color:#8fb2e6;font-size:.85rem}
   <button type="button" data-language="en" aria-pressed="false">EN</button>
 </div>
 <main>
+<div class="hero-visual" aria-label="Wingen, SurfsApp und Surfen">
+<img class="wing-art" src="wingfoiler.webp" alt="Wingfoiler über einer türkisfarbenen Welle">
 <img class="icon" src="symbol.png?v=3" alt="SurfsApp Symbol" data-i18n-alt="logoAlt">
+<img class="surf-art" src="surferin.webp" alt="Surferin in einer türkisfarbenen Welle">
+</div>
 <h1>SurfsApp</h1>
 <p class="tag" data-i18n="tagline">Windsurfen, Wingen und Surfen auf der Garmin Uhr</p>
 
@@ -132,7 +140,10 @@ footer{text-align:center;padding:1.2rem;color:#8fb2e6;font-size:.85rem}
     });
     const switcher = document.querySelector(".language-switch");
     if (switcher) switcher.setAttribute("aria-label", text.languageLabel);
-    document.querySelectorAll("[data-link-en]").forEach(link => {\n      link.href = lang === "en" ? link.dataset.linkEn : link.dataset.linkDe;\n    });\n    document.querySelectorAll("[data-language]").forEach(button => {
+    document.querySelectorAll("[data-link-en]").forEach(link => {
+      link.href = lang === "en" ? link.dataset.linkEn : link.dataset.linkDe;
+    });
+    document.querySelectorAll("[data-language]").forEach(button => {
       button.setAttribute("aria-pressed", String(button.dataset.language === lang));
     });
     try { localStorage.setItem("surfsapp-language", lang); } catch (error) {}
@@ -171,7 +182,7 @@ footer{text-align:center;padding:1.2rem;color:#8fb2e6;font-size:.85rem}
 <script>
 fetch("https://garmin-abruf.andigreen.workers.dev/api/manual/view",{
  method:"POST",headers:{"content-type":"application/json"},
- body:JSON.stringify({page:"index",build:document.querySelector('meta[name="surfsapp-build"]')?.content || "0.25.26"}),keepalive:true
+ body:JSON.stringify({page:"index",build:document.querySelector('meta[name="surfsapp-build"]')?.content || "0.25.27"}),keepalive:true
 }).catch(error=>console.warn("SurfsApp Seitenaufruf konnte nicht erfasst werden.",error));
 </script>
 </body>
