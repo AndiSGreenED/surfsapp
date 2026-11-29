@@ -24,7 +24,7 @@ try {
   {
     const page = await browser.newPage();
     await page.goto(baseUrl, { waitUntil: "domcontentloaded" });
-    for (const asset of ["wingfoiler.webp", "surferin.webp"]) {
+    for (const asset of ["wingfoiler.webp", "surferin.webp", "symbol.png"]) {
       const components = await page.evaluate(async (src) => {
         const image = new Image();
         image.src = src;
