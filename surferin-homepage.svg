@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg"
+     xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="512" height="426" viewBox="0 0 512 426">
+  <defs>
+    <mask id="transparent-gap" maskUnits="userSpaceOnUse" maskContentUnits="userSpaceOnUse">
+      <rect x="0" y="0" width="512" height="426" fill="#fff"/>
+      <path d="M 228 327 L 317 339 L 318 355 L 228 339 Z" fill="#000"/>
+    </mask>
+  </defs>
+  <image href="surferin.webp?v=2"
+         xlink:href="surferin.webp?v=2"
+         x="0" y="0" width="512" height="426"
+         preserveAspectRatio="none"
+         mask="url(#transparent-gap)"/>
+</svg>
