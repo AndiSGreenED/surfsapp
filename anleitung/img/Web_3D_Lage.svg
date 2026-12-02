@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="720" viewBox="0 0 1200 720" role="img" aria-labelledby="title desc">
+  <title id="title">SurfsApp Webansicht Lage im Raum</title>
+  <desc id="desc">Originales MOJO Modell über einer Wasserfläche mit einer orangefarbenen Rotations-ebene und dem Winkel zwischen Rotationsebene und Wasseroberfläche.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f8fbfc"/><stop offset="1" stop-color="#edf4f7"/></linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="4" stdDeviation="7" flood-color="#17394b" flood-opacity=".12"/></filter>
+    <marker id="axis" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6" fill="none" stroke="#55707f" stroke-width="1.2"/></marker>
+  </defs>
+  <rect width="1200" height="720" fill="#f3f6f8"/>
+  <rect x="28" y="24" width="1144" height="672" rx="22" fill="#fff" filter="url(#shadow)"/>
+  <g font-family="Arial, Helvetica, sans-serif">
+    <g transform="translate(58 48)">
+      <circle cx="18" cy="18" r="18" fill="#0b5f8c"/><path d="M7 25 L18 7 L28 25" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round"/>
+      <text x="50" y="16" font-size="17" font-weight="700" fill="#0c2233">SurfsApp</text>
+      <text x="50" y="36" font-size="11" fill="#55707f">Sessionanalyse · Windsurfen</text>
+    </g>
+    <text x="58" y="126" font-size="27" font-weight="700" fill="#0c2233">Loop 13</text>
+    <text x="58" y="151" font-size="13" fill="#55707f">Lage im Raum · räumliche Orientierung des Ereignisses</text>
+    <g transform="translate(710 91)">
+      <rect x="0" y="0" width="410" height="44" rx="11" fill="#e8f4f8"/>
+      <text x="103" y="27" text-anchor="middle" fill="#0c2233" font-size="13" font-weight="600">Flugspur</text>
+      <rect x="207" y="5" width="198" height="34" rx="8" fill="#0b5f8c"/>
+      <text x="306" y="27" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">Lage im Raum</text>
+    </g>
+    <g transform="translate(58 177)">
+      <rect width="700" height="420" rx="14" fill="url(#bg)" stroke="#d5e0e6"/>
+      <text x="18" y="26" font-size="12" font-weight="700" fill="#55707f">MOJO V16 · RÄUMLICHE ORIENTIERUNG</text>
+      <path d="M65 334 L534 334 L660 250 L192 250 Z" fill="#e8f4f8" stroke="#45a9ca" stroke-width="1.5"/>
+      <g stroke="#87bfd0" stroke-width="1" opacity=".6">
+        <path d="M100 334 L226 250 M180 334 L306 250 M260 334 L386 250 M340 334 L466 250 M420 334 L546 250 M500 334 L626 250"/>
+        <path d="M65 334 L534 334 M96 313 L565 313 M128 292 L597 292 M160 271 L629 271 M192 250 L660 250"/>
+      </g>
+      <text x="76" y="356" font-size="11" font-weight="700" fill="#0b5f8c">WASSEROBERFLÄCHE</text>
+      <g opacity=".95">
+        <path d="M236 294 L507 294 L535 283 L265 283 Z" fill="#202b34" stroke="#111a20" stroke-width="2"/>
+        <path d="M246 294 L507 294" stroke="#d4ab35" stroke-width="3"/>
+        <path d="M372 286 L372 99" stroke="#465b69" stroke-width="5"/>
+        <path d="M375 103 L480 263 L375 263 Z" fill="#66afbd" fill-opacity=".74" stroke="#27788f" stroke-width="2"/>
+        <path d="M369 108 L282 263 L369 263 Z" fill="#ffb16d" fill-opacity=".88" stroke="#e56b35" stroke-width="2"/>
+        <path d="M265 286 L265 302 M498 286 L498 302" stroke="#e6b52e" stroke-width="3"/>
+        <path d="M348 294 L348 320 L396 320" fill="none" stroke="#55707f" stroke-width="1.6"/>
+        <text x="404" y="323" font-size="10" fill="#55707f">Board</text>
+      </g>
+      <g>
+        <polygon points="180,224 430,105 574,175 325,297" fill="#f2662a" fill-opacity=".18" stroke="#e56b35" stroke-width="2.5"/>
+        <path d="M180 224 L430 105 L574 175 L325 297 Z" fill="none" stroke="#e56b35" stroke-width="1.3" stroke-dasharray="6 5"/>
+        <path d="M325 297 L325 334" stroke="#e56b35" stroke-width="1.8" stroke-dasharray="4 4"/>
+        <text x="442" y="91" font-size="12" fill="#b84c21" font-weight="700">ROTATIONSEBENE</text>
+      </g>
+      <path d="M105 334 L105 292" stroke="#55707f" stroke-width="1.5" marker-end="url(#axis)"/>
+      <text x="89" y="281" font-size="11" fill="#55707f">Z</text>
+      <path d="M105 334 L158 334" stroke="#55707f" stroke-width="1.5" marker-end="url(#axis)"/>
+      <text x="164" y="338" font-size="11" fill="#55707f">X / Y</text>
+      <g transform="translate(540 305)">
+        <path d="M0 0 L67 0 A67 67 0 0 0 52 -43" fill="none" stroke="#55707f" stroke-width="1.8"/>
+        <text x="70" y="-8" font-size="12" fill="#0c2233" font-weight="700">35°</text>
+      </g>
+      <text x="18" y="397" font-size="10" fill="#55707f">Orange = Ebene der gesamten Gyrodrehung · Blau = Wasseroberfläche</text>
+    </g>
+    <g transform="translate(782 177)">
+      <rect width="340" height="420" rx="14" fill="#fff" stroke="#d5e0e6"/>
+      <text x="20" y="30" font-size="12" font-weight="700" fill="#55707f">MESSWERTE UND ORIENTIERUNG</text>
+      <text x="20" y="76" font-size="12" fill="#55707f">Rotationsebene zur Wasseroberfläche</text>
+      <text x="20" y="112" font-size="34" font-weight="700" fill="#e56b35">35°</text>
+      <rect x="20" y="130" width="300" height="1" fill="#d5e0e6"/>
+      <text x="20" y="165" font-size="12" fill="#55707f">Aktuelle Uhr / Arm Neigung</text>
+      <text x="20" y="199" font-size="28" font-weight="700" fill="#0c2233">42°</text>
+      <text x="20" y="221" font-size="10" fill="#55707f">Momentane Sensorpose, nicht Board Pitch / Roll</text>
+      <rect x="20" y="240" width="300" height="1" fill="#d5e0e6"/>
+      <text x="20" y="274" font-size="12" fill="#55707f">Gesamtdrehung</text>
+      <text x="20" y="308" font-size="24" font-weight="700" fill="#0c2233">270°</text>
+      <text x="20" y="344" font-size="11" fill="#55707f">Datenqualität</text>
+      <rect x="20" y="356" width="112" height="24" rx="7" fill="#e8f4f8"/>
+      <text x="76" y="372" font-size="10" text-anchor="middle" fill="#0b5f8c" font-weight="700">Gyro vollständig</text>
+      <rect x="140" y="356" width="180" height="24" rx="7" fill="#fff2dc"/>
+      <text x="230" y="372" font-size="10" text-anchor="middle" fill="#9a671b" font-weight="700">Schwerkraftanker vorhanden</text>
+      <text x="20" y="401" font-size="10" fill="#55707f">Beispielwerte, keine Live Messung.</text>
+    </g>
+    <g transform="translate(58 618)">
+      <rect width="1064" height="48" rx="10" fill="#f8fbfc" stroke="#d5e0e6"/>
+      <circle cx="25" cy="24" r="8" fill="#1b7fd1"/>
+      <text x="46" y="28" font-size="12" fill="#0c2233" font-weight="600">Zeitpunkt 1,60 s</text>
+      <rect x="220" y="21" width="650" height="5" rx="3" fill="#d5e0e6"/><rect x="220" y="21" width="292" height="5" rx="3" fill="#0b5f8c"/>
+      <circle cx="512" cy="23.5" r="8" fill="#0b5f8c" stroke="#fff" stroke-width="2"/>
+      <text x="910" y="28" font-size="11" fill="#55707f">▶ Abspielen</text>
+      <text x="1035" y="28" font-size="11" text-anchor="end" fill="#55707f">0,25×</text>
+    </g>
+    <text x="58" y="684" font-size="10" fill="#55707f">Schematisches Beispiel. Der Rotations-ebenenwinkel ist getrennt von der aktuellen Uhr/Arm Neigung.</text>
+  </g>
+</svg>
