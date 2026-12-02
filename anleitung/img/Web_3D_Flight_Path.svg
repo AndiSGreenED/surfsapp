@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="720" viewBox="0 0 1200 720" role="img" aria-labelledby="title desc">
+  <title id="title">SurfsApp Web flight path in 3D</title>
+  <desc id="desc">Spatial Jump flight path above a water reference plane with takeoff, apex, landing, height projections and MOJO model inset.</desc>
+  <defs>
+    <linearGradient id="panel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f8fbfc"/><stop offset="1" stop-color="#edf4f7"/></linearGradient>
+    <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e8f4f8"/><stop offset="1" stop-color="#d7ebf2"/></linearGradient>
+    <linearGradient id="trail" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1b9eb6"/><stop offset=".45" stop-color="#e5a13c"/><stop offset="1" stop-color="#e56b35"/></linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="4" stdDeviation="7" flood-color="#17394b" flood-opacity=".12"/></filter>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6" fill="none" stroke="#55707f" stroke-width="1.2"/></marker>
+  </defs>
+  <rect width="1200" height="720" fill="#f3f6f8"/>
+  <rect x="28" y="24" width="1144" height="672" rx="22" fill="#fff" filter="url(#shadow)"/>
+  <g font-family="Arial, Helvetica, sans-serif">
+    <g transform="translate(58 48)">
+      <circle cx="18" cy="18" r="18" fill="#0b5f8c"/><path d="M7 25 L18 7 L28 25" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round"/>
+      <text x="50" y="16" font-size="17" font-weight="700" fill="#0c2233">SurfsApp</text>
+      <text x="50" y="36" font-size="11" fill="#55707f">Session analysis · Windsurfing</text>
+    </g>
+    <text x="58" y="126" font-size="27" font-weight="700" fill="#0c2233">Jump 12</text>
+    <text x="58" y="151" font-size="13" fill="#55707f">01.12.2026 · 13:42:18 · Visu data available</text>
+    <g transform="translate(710 91)">
+      <rect x="0" y="0" width="410" height="44" rx="11" fill="#e8f4f8"/>
+      <rect x="5" y="5" width="196" height="34" rx="8" fill="#0b5f8c"/>
+      <text x="103" y="27" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">Flight path</text>
+      <text x="304" y="27" text-anchor="middle" fill="#0c2233" font-size="13" font-weight="600">Spatial orientation</text>
+    </g>
+    <g transform="translate(58 174)">
+      <g>
+        <rect width="250" height="62" rx="10" fill="#f8fbfc" stroke="#d5e0e6"/>
+        <text x="16" y="23" font-size="10" letter-spacing=".8" fill="#55707f">AIRTIME</text>
+        <text x="16" y="47" font-size="23" font-weight="700" fill="#0c2233">4,00 s</text>
+      </g>
+      <g transform="translate(262)">
+        <rect width="250" height="62" rx="10" fill="#f8fbfc" stroke="#d5e0e6"/>
+        <text x="16" y="23" font-size="10" letter-spacing=".8" fill="#55707f">MAX HEIGHT</text>
+        <text x="16" y="47" font-size="23" font-weight="700" fill="#0c2233">1,42 m</text>
+        <text x="135" y="46" font-size="10" fill="#c77a12">experimental</text>
+      </g>
+      <g transform="translate(524)">
+        <rect width="250" height="62" rx="10" fill="#f8fbfc" stroke="#d5e0e6"/>
+        <text x="16" y="23" font-size="10" letter-spacing=".8" fill="#55707f">3D PATH LENGTH</text>
+        <text x="16" y="47" font-size="23" font-weight="700" fill="#0c2233">11,4 m</text>
+      </g>
+      <g transform="translate(786)">
+        <rect width="250" height="62" rx="10" fill="#f8fbfc" stroke="#d5e0e6"/>
+        <text x="16" y="23" font-size="10" letter-spacing=".8" fill="#55707f">GPS X / Y</text>
+        <text x="16" y="47" font-size="23" font-weight="700" fill="#0c2233">1 Hz</text>
+        <text x="93" y="46" font-size="10" fill="#55707f">plausibel</text>
+      </g>
+    </g>
+    <g transform="translate(58 254)">
+      <rect width="1064" height="346" rx="14" fill="url(#panel)" stroke="#d5e0e6"/>
+      <text x="18" y="26" font-size="12" font-weight="700" fill="#55707f">SPATIAL FLIGHT PATH · PERSPECTIVE</text>
+      <g opacity=".95">
+        <path d="M100 260 L815 260 L1010 143 L294 143 Z" fill="url(#sea)" stroke="#45a9ca" stroke-width="1.4"/>
+        <g stroke="#84bfd2" stroke-width="1" opacity=".55">
+          <path d="M136 260 L330 143 M247 260 L441 143 M358 260 L552 143 M469 260 L663 143 M580 260 L774 143 M691 260 L885 143 M802 260 L996 143"/>
+          <path d="M100 260 L815 260 M148 231 L863 231 M196 202 L911 202 M244 173 L959 173 M294 143 L1010 143"/>
+        </g>
+      </g>
+      <text x="115" y="285" font-size="11" fill="#0b5f8c" font-weight="700">WATER SURFACE · Z = 0</text>
+      <path d="M366 205 C438 216 488 232 545 246 S694 260 780 250" fill="none" stroke="#55707f" stroke-width="2" stroke-dasharray="6 6" opacity=".55"/>
+      <path d="M366 205 C425 173 471 112 549 83 S700 109 780 250" fill="none" stroke="url(#trail)" stroke-width="7" stroke-linecap="round"/>
+      <path d="M366 205 C425 173 471 112 549 83 S700 109 780 250" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round" opacity=".16"/>
+      <g stroke="#d69a39" stroke-width="1.5" stroke-dasharray="4 4" opacity=".9">
+        <path d="M425 173 L425 227"/><path d="M472 126 L472 219"/><path d="M549 83 L549 210"/><path d="M626 92 L626 200"/><path d="M700 142 L700 179"/>
+      </g>
+      <path d="M366 205 C425 222 471 219 549 210 S700 179 780 250" fill="none" stroke="#e6a23c" stroke-width="2" stroke-dasharray="4 5"/>
+      <g>
+        <circle cx="366" cy="205" r="8" fill="#1b9eb6" stroke="#fff" stroke-width="3"/>
+        <circle cx="549" cy="83" r="8" fill="#e6a23c" stroke="#fff" stroke-width="3"/>
+        <circle cx="780" cy="250" r="8" fill="#d1495b" stroke="#fff" stroke-width="3"/>
+        <path d="M366 195 L336 164" stroke="#1b9eb6" stroke-width="1.4"/>
+        <rect x="269" y="139" width="92" height="27" rx="7" fill="#fff" stroke="#bcdbe6"/>
+        <text x="315" y="157" text-anchor="middle" font-size="11" font-weight="700" fill="#0c2233">TAKEOFF</text>
+        <path d="M549 73 L570 46" stroke="#c77a12" stroke-width="1.4"/>
+        <rect x="570" y="30" width="134" height="27" rx="7" fill="#fff" stroke="#e8d2a9"/>
+        <text x="637" y="48" text-anchor="middle" font-size="11" font-weight="700" fill="#8d5a10">APEX · EXP.</text>
+        <path d="M780 242 L807 212" stroke="#d1495b" stroke-width="1.4"/>
+        <rect x="807" y="196" width="83" height="27" rx="7" fill="#fff" stroke="#e5b7bc"/>
+        <text x="848" y="214" text-anchor="middle" font-size="11" font-weight="700" fill="#9d3441">LANDING</text>
+      </g>
+      <g transform="translate(836 18)">
+        <rect width="207" height="147" rx="11" fill="#fff" stroke="#d5e0e6"/>
+        <text x="13" y="20" font-size="10" letter-spacing=".7" fill="#55707f" font-weight="700">MOJO ORIGINAL MODEL</text>
+        <path d="M52 119 L156 119 L177 112 L74 112 Z" fill="#202c34" stroke="#111a20" stroke-width="1"/>
+        <path d="M102 113 L102 34" stroke="#465b69" stroke-width="3"/>
+        <path d="M105 36 L151 96 L105 96 Z" fill="#69aebc" fill-opacity=".72" stroke="#2b738c" stroke-width="1.5"/>
+        <path d="M101 39 L62 96 L101 96 Z" fill="#ffb16d" fill-opacity=".82" stroke="#e56b35" stroke-width="1.5"/>
+        <path d="M54 111 L54 124 M154 112 L154 124" stroke="#e6b52e" stroke-width="2"/>
+        <text x="104" y="139" text-anchor="middle" font-size="9" fill="#55707f">Pose follows time control</text>
+      </g>
+      <g transform="translate(18 307)">
+        <circle cx="7" cy="0" r="4" fill="#1b9eb6"/><text x="18" y="4" font-size="10" fill="#55707f">Absprung</text>
+        <circle cx="102" cy="0" r="4" fill="#e6a23c"/><text x="113" y="4" font-size="10" fill="#55707f">Sensor height</text>
+        <path d="M225 0 h34" stroke="#55707f" stroke-width="2" stroke-dasharray="5 4"/><text x="268" y="4" font-size="10" fill="#55707f">Projection onto water plane</text>
+        <text x="1039" y="4" text-anchor="end" font-size="10" fill="#55707f">Example view</text>
+      </g>
+    </g>
+    <g transform="translate(58 618)">
+      <rect width="1064" height="48" rx="10" fill="#f8fbfc" stroke="#d5e0e6"/>
+      <circle cx="25" cy="24" r="8" fill="#1b7fd1"/><path d="M25 14 V34" stroke="#1b7fd1" stroke-width="1.5"/>
+      <text x="46" y="28" font-size="12" fill="#0c2233" font-weight="600">Time position 1.60 s</text>
+      <rect x="220" y="21" width="650" height="5" rx="3" fill="#d5e0e6"/><rect x="220" y="21" width="292" height="5" rx="3" fill="#0b5f8c"/>
+      <circle cx="512" cy="23.5" r="8" fill="#0b5f8c" stroke="#fff" stroke-width="2"/>
+      <text x="910" y="28" font-size="11" fill="#55707f">▶ Play</text>
+      <text x="1035" y="28" font-size="11" text-anchor="end" fill="#55707f">0,25×</text>
+    </g>
+    <text x="58" y="684" font-size="10" fill="#55707f">Schematic example. The live view only displays height values when sensor quality is sufficient.</text>
+  </g>
+</svg>
