@@ -331,6 +331,21 @@
     <p><b>How is the 3D flight path created?</b> Horizontal position X and Y come from GPS data at approximately 1 Hz. Vertical position Z comes from corrected acceleration analysis. The existing centrifugal correction accounts for arm movement. The water surface is the reference plane Z = 0. When sensor height meets its quality checks, it is shown as validated. Experimental values are labelled as experimental. If no height reconstruction is available, the path remains on the water reference plane. The web app does not invent a flight curve.</p>
     <p><b>What does the angle in Spatial orientation mean?</b> The rotation plane angle describes the plane of the complete gyroscope rotation relative to the water surface. It is not the current inclination of the watch on the wrist. Both values are shown separately. The watch measures hand and arm movement, not the board attitude directly. Board pitch and board roll are therefore not presented as measured values.</p>
     <p>The illustrations are schematic examples with sample values. The live web app shows the values from the selected FIT recording and marks missing or incomplete measurements.</p>
+    <h3>Jumps and Loops: flight path and spatial orientation</h3>
+    <p>Open a Jump or Loop from a Windsurfing session in the detailed analysis. Both event types provide the views <b>Flight path</b> and <b>Spatial orientation</b>. The original MOJO board and rig remain synchronized with the playback time control.</p>
+    <div class="web-3d-gallery">
+      <figure class="web-3d-figure">
+        <img src="img/Web_3D_Flight_Path.svg" alt="Schematic SurfsApp Jump flight path shown as a spatial 3D track above a water reference plane">
+        <figcaption><b>Flight path</b>The path is displayed in three dimensions using X, Y and Z. Takeoff, the highest point and landing are marked. Vertical guide lines project height points onto the water reference plane. The MOJO model inset follows the same time control.</figcaption>
+      </figure>
+      <figure class="web-3d-figure">
+        <img src="img/Web_3D_Spatial_Pose.svg" alt="Schematic spatial view with MOJO model, water surface and tilted rotation plane">
+        <figcaption><b>Spatial orientation</b>The MOJO model shows the relative watch and arm pose. The orange plane represents the overall Loop or Jump rotation. Its angle to the blue water surface is displayed separately from the current watch and arm inclination.</figcaption>
+      </figure>
+    </div>
+    <p><b>How is the 3D flight path created?</b> Horizontal position X and Y come from GPS data at approximately 1 Hz. Vertical position Z comes from corrected acceleration analysis. The existing centrifugal correction accounts for arm movement. The water surface is the reference plane Z = 0. When sensor height meets its quality checks, it is shown as validated. Experimental values are labelled as experimental. If no height reconstruction is available, the path remains on the water reference plane. The web app does not invent a flight curve.</p>
+    <p><b>What does the angle in Spatial orientation mean?</b> The rotation plane angle describes the plane of the complete gyroscope rotation relative to the water surface. It is not the current inclination of the watch on the wrist. Both values are shown separately. The watch measures hand and arm movement, not the board attitude directly. Board pitch and board roll are therefore not presented as measured values.</p>
+    <p>The illustrations are schematic examples with sample values. The live web app shows the values from the selected FIT recording and marks missing or incomplete measurements.</p>
     <h2 id="a11">11 Data fields for custom pages</h2>
     <p>The available data fields for custom watch pages depend on the selected sport. This lets you keep the most important metrics in view during your session.</p>
     <table>
