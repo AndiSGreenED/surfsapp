@@ -12,7 +12,7 @@
   <body><div class="language-switch" style="position:fixed;top:10px;right:14px;z-index:20;padding:7px 12px;background:#fff;border:1px solid #cbd5e1;border-radius:20px;font:600 14px system-ui;box-shadow:0 2px 8px #0002"><a href="index.html" onclick="localStorage.setItem(&quot;surfsapp-language&quot;,&quot;de&quot;)" style="text-decoration:none">DE</a> <span aria-hidden="true">|</span> <a href="index.en.html" onclick="localStorage.setItem(&quot;surfsapp-language&quot;,&quot;en&quot;)" style="font-weight:800;text-decoration:none">EN</a></div><script>try{localStorage.setItem("surfsapp-language","en")}catch(e){}</script>
     <h1>SurfsApp</h1>
     <p class="sub">User guide · Garmin Connect IQ · Windsurfing, Wing Foiling and Surfing</p>
-    <p class="sub">Guide revision V17 · Updated: 2 December 2026</p>
+    <p class="sub">Guide revision V18 · Updated: 2 December 2026</p>
 <section class="support-note" aria-label="SurfsApp development">
   <strong>Help develop SurfsApp</strong>
   <p>Would you like to support development or request a particular feature? Sanitized FIT files from real sessions help improve sport specific functions and develop new features, such as detecting specific manoeuvres. Remove personal information first using the <a href="https://andisgreened.github.io/Fit-Privacy-Cleaner/index.en.html">FIT Privacy Cleaner</a>. The option to send me the sanitized FIT file directly will be added to the FIT Privacy Cleaner.</p>
@@ -280,16 +280,16 @@
     <p>The watch detects wave rides automatically. Under <b>Windsurfing → Mode → Wave ride</b> select Connect, SlideVisu, TurnVisu or Off.</p>
     <p>Windsurf wave rides have four settings. <b>SlideVisu</b> remains unchanged from version 0.25.x. <b>TurnVisu</b>, available from watch version 0.26.0, adds high resolution measurement windows for individual turns.</p>
     <table>
-      <tr><th>Mode</th><th>Recorded data</th><th>FIT fields</th><th>Effect in analysis</th></tr>
-      <tr><td><b>Connect</b></td><td>GPS track and normal per second values. The watch counts wave rides and turns.</td><td>Heading ID 28. Depending on the selected Connect fields: Wave rides ID 5, Best ride ID 15, Wave chart ID 8, Waves per lap ID 16, Ride distance ID 31, Ride max ID 32 and Best ride per lap ID 17.</td><td>Ride and turn counts and metrics. No high resolution turn windows or spatial IMU playback.</td></tr>
-      <tr><td><b>SlideVisu</b></td><td>GPS track and five calibrated board course values per second. Values are quantised in 2 degree steps.</td><td>Rotation ID 48 replaces Heading ID 28. Optional Slide [m] ID 46 and Slide [s] ID 47 fields may also be added.</td><td>The web app can compare board course with GPS course and analyse slides during the cutback. No high resolution IMU turn windows are stored.</td></tr>
-      <tr><td><b>TurnVisu</b></td><td>All SlideVisu data plus acceleration and gyroscope samples in confirmed turn windows. Up to three turns per wave ride. Raw data at 25 Hz at the window edges and 10 Hz averages in the middle.</td><td>Rotation ID 48 plus Jump Data 1 to 3, IDs 40 to 42. With Priority enabled, Jump Data 4 and 5, IDs 43 and 44, and 6 to 10, IDs 51 to 55 are also used. Three data words per second without Priority, ten with Priority. No new FIT developer fields are added.</td><td>Synchronized spatial wave ride view with GPS track, time control and the original MOJO model. Inside a TurnVisu window, the model also shows the relative watch and arm pose derived from the IMU data. This is a visual reference, not a direct measurement of board attitude.</td></tr>
-      <tr><td><b>Off</b></td><td>No on watch wave ride detection or detailed recording.</td><td>No wave ride specific measurement fields.</td><td>The web app can still derive rides from the GPS track. High resolution turn details are unavailable.</td></tr>
+      <tr><th>Mode</th><th>Recorded data</th><th>Effect in analysis</th></tr>
+      <tr><td><b>Connect</b></td><td>GPS track and normal per second values. The watch counts wave rides and turns.</td><td>Ride and turn counts and metrics. No high resolution turn windows or spatial IMU playback.</td></tr>
+      <tr><td><b>SlideVisu</b></td><td>GPS track and five calibrated board course values per second. Values are quantised in 2 degree steps.</td><td>The web app can compare board course with GPS course and analyse slides during the cutback. No high resolution IMU turn windows are stored.</td></tr>
+      <tr><td><b>TurnVisu</b></td><td>All SlideVisu data plus acceleration and gyroscope samples in confirmed turn windows. Up to three turns per wave ride. Raw data at 25 Hz at the window edges and 10 Hz averages in the middle.</td><td>Synchronized spatial wave ride view with GPS track, time control and the original 3D model model. Inside a TurnVisu window, the model also shows the relative watch and arm pose derived from the IMU data. This is a visual reference, not a direct measurement of board attitude.</td></tr>
+      <tr><td><b>Off</b></td><td>No on watch wave ride detection or detailed recording.</td><td>The web app can still derive rides from the GPS track. High resolution turn details are unavailable.</td></tr>
     </table>
-    <p><b>Important limitation of the spatial view:</b> GPS provides horizontal position at approximately 1 Hz. Rotation ID 48 provides the calibrated board course. Inside TurnVisu windows, the MOJO model also shows the relative orientation of the watch on the wrist. This watch and arm pose is not a direct measurement of board attitude. Board pitch and board roll are therefore not presented as measured values. The Jump and Loop analysis can show relative height reconstructed from corrected acceleration data when its quality checks pass. Absolute height above the water is not measured.</p>
+    <p><b>Important limitation of the spatial view:</b> GPS provides horizontal position at approximately 1 Hz. Rotation ID 48 provides the calibrated board course. Inside TurnVisu windows, the 3D model model also shows the relative orientation of the watch on the wrist. This watch and arm pose is not a direct measurement of board attitude. Board pitch and board roll are therefore not presented as measured values. The Jump and Loop analysis can show relative height reconstructed from corrected acceleration data when its quality checks pass. Absolute height above the water is not measured.</p>
     <p>TurnVisu starts its measurement window 1.5 seconds before the detected reversal. It ends when speed drops below the Riding threshold or no later than 10 seconds after the reversal, and includes a 1.5 second post window. Wave ride and turn counting is independent of whether a high resolution package could be stored. Priority favours the shared data stream for Loop, Jump and TurnVisu, leaving fewer slots for other additional IQ fields.</p>
     <p>The older “Optimised” and “Visu” settings from watch versions 0.24.x are loaded as SlideVisu. The legacy W1 to W5 storage path is not reactivated.</p>
-    <p><b>Surfing uses a separate setting.</b> Connect counts surf wave rides. SlideVisu records Rotation ID 48 for yaw based turn detection. The windsurf TurnVisu mode with Jump Data packets and the spatial MOJO wave ride view is not available for surfing.</p>
+    <p><b>Surfing uses a separate setting.</b> Connect counts surf wave rides. SlideVisu records Rotation ID 48 for yaw based turn detection. The windsurf TurnVisu mode with Jump Data packets and the spatial 3D model wave ride view is not available for surfing.</p>
     <h3>Jumps</h3>
     <p>A jump is a leap without a loop. SurfsApp calculates the count, estimated height and airtime. Under <b>Windsurfing → Mode → Jump</b> you can choose Connect, Visu or Off.</p>
     <p><b>Jump threshold</b> sets the minimum height for a jump to be counted. The default is 0.3 m. This allows you to filter out small hops. Height is calculated from motion data and is not a direct altitude measurement.</p>
@@ -316,36 +316,6 @@
     <h3>Why some details are missing</h3>
     <p>The web app can analyse the GPS track, speed, time and heart rate even without Visu. High resolution motion data for slides, jumps or loops must be recorded during the session using the appropriate mode. If this data is missing, the web app will not show the corresponding detailed view or will mark it as unavailable.</p>
     <p>For surfing, ride time, paddling time and sitting time are shown separately. For wing foiling, jump metrics and, with Learning mode enabled, additional arm movement data are available. A detailed downwind analysis is not generated automatically from a standard GPS track.</p>
-    <h3>Jumps and Loops: flight path and spatial orientation</h3>
-    <p>Open a Jump or Loop from a Windsurfing session in the detailed analysis. Both event types provide the views <b>Flight path</b> and <b>Spatial orientation</b>. The original MOJO board and rig remain synchronized with the playback time control.</p>
-    <div class="web-3d-gallery">
-      <figure class="web-3d-figure">
-        <img src="img/Web_3D_Flight_Path.svg" alt="Schematic SurfsApp Jump flight path shown as a spatial 3D track above a water reference plane">
-        <figcaption><b>Flight path</b>The path is displayed in three dimensions using X, Y and Z. Takeoff, the highest point and landing are marked. Vertical guide lines project height points onto the water reference plane. The MOJO model inset follows the same time control.</figcaption>
-      </figure>
-      <figure class="web-3d-figure">
-        <img src="img/Web_3D_Spatial_Pose.svg" alt="Schematic spatial view with MOJO model, water surface and tilted rotation plane">
-        <figcaption><b>Spatial orientation</b>The MOJO model shows the relative watch and arm pose. The orange plane represents the overall Loop or Jump rotation. Its angle to the blue water surface is displayed separately from the current watch and arm inclination.</figcaption>
-      </figure>
-    </div>
-    <p><b>How is the 3D flight path created?</b> Horizontal position X and Y come from GPS data at approximately 1 Hz. Vertical position Z comes from corrected acceleration analysis. The existing centrifugal correction accounts for arm movement. The water surface is the reference plane Z = 0. When sensor height meets its quality checks, it is shown as validated. Experimental values are labelled as experimental. If no height reconstruction is available, the path remains on the water reference plane. The web app does not invent a flight curve.</p>
-    <p><b>What does the angle in Spatial orientation mean?</b> The rotation plane angle describes the plane of the complete gyroscope rotation relative to the water surface. It is not the current inclination of the watch on the wrist. Both values are shown separately. The watch measures hand and arm movement, not the board attitude directly. Board pitch and board roll are therefore not presented as measured values.</p>
-    <p>The illustrations are schematic examples with sample values. The live web app shows the values from the selected FIT recording and marks missing or incomplete measurements.</p>
-    <h3>Jumps and Loops: flight path and spatial orientation</h3>
-    <p>Open a Jump or Loop from a Windsurfing session in the detailed analysis. Both event types provide the views <b>Flight path</b> and <b>Spatial orientation</b>. The original MOJO board and rig remain synchronized with the playback time control.</p>
-    <div class="web-3d-gallery">
-      <figure class="web-3d-figure">
-        <img src="img/Web_3D_Flight_Path.svg" alt="Schematic SurfsApp Jump flight path shown as a spatial 3D track above a water reference plane">
-        <figcaption><b>Flight path</b>The path is displayed in three dimensions using X, Y and Z. Takeoff, the highest point and landing are marked. Vertical guide lines project height points onto the water reference plane. The MOJO model inset follows the same time control.</figcaption>
-      </figure>
-      <figure class="web-3d-figure">
-        <img src="img/Web_3D_Spatial_Pose.svg" alt="Schematic spatial view with MOJO model, water surface and tilted rotation plane">
-        <figcaption><b>Spatial orientation</b>The MOJO model shows the relative watch and arm pose. The orange plane represents the overall Loop or Jump rotation. Its angle to the blue water surface is displayed separately from the current watch and arm inclination.</figcaption>
-      </figure>
-    </div>
-    <p><b>How is the 3D flight path created?</b> Horizontal position X and Y come from GPS data at approximately 1 Hz. Vertical position Z comes from corrected acceleration analysis. The existing centrifugal correction accounts for arm movement. The water surface is the reference plane Z = 0. When sensor height meets its quality checks, it is shown as validated. Experimental values are labelled as experimental. If no height reconstruction is available, the path remains on the water reference plane. The web app does not invent a flight curve.</p>
-    <p><b>What does the angle in Spatial orientation mean?</b> The rotation plane angle describes the plane of the complete gyroscope rotation relative to the water surface. It is not the current inclination of the watch on the wrist. Both values are shown separately. The watch measures hand and arm movement, not the board attitude directly. Board pitch and board roll are therefore not presented as measured values.</p>
-    <p>The illustrations are schematic examples with sample values. The live web app shows the values from the selected FIT recording and marks missing or incomplete measurements.</p>
     <h2 id="a11">11 Data fields for custom pages</h2>
     <p>The available data fields for custom watch pages depend on the selected sport. This lets you keep the most important metrics in view during your session.</p>
     <table>
