@@ -283,12 +283,9 @@
       <tr><th>Mode</th><th>Recorded data</th><th>Effect in analysis</th></tr>
       <tr><td><b>Connect</b></td><td>GPS track and normal per second values. The watch counts wave rides and turns.</td><td>Ride and turn counts and metrics. No high resolution turn windows or spatial IMU playback.</td></tr>
       <tr><td><b>SlideVisu</b></td><td>GPS track and five calibrated board course values per second. Values are quantised in 2 degree steps.</td><td>The web app can compare board course with GPS course and analyse slides during the cutback. No high resolution IMU turn windows are stored.</td></tr>
-      <tr><td><b>TurnVisu</b></td><td>All SlideVisu data plus acceleration and gyroscope samples in confirmed turn windows.</td><td>Synchronized spatial wave ride view with GPS track, time control and the original 3D model. Inside a TurnVisu window, the model also shows the relative watch and arm pose derived from the IMU data. This is a visual reference, not a direct measurement of board attitude.</td></tr>
+      <tr><td><b>TurnVisu</b></td><td>All SlideVisu data plus acceleration and gyroscope samples in confirmed turn windows.</td><td>Synchronized spatial wave ride view with GPS track, time control and the original 3D model.</td></tr>
       <tr><td><b>Off</b></td><td>No on watch wave ride detection or detailed recording.</td><td>The web app can still derive rides from the GPS track. High resolution turn details are unavailable.</td></tr>
     </table>
-    <p><b>Important limitation of the spatial view:</b> GPS provides horizontal position at approximately 1 Hz. The calibrated board course is derived from the available course data. Inside TurnVisu windows, the 3D model model also shows the relative orientation of the watch on the wrist. This watch and arm pose is not a direct measurement of board attitude. Board pitch and board roll are therefore not presented as measured values. The Jump and Loop analysis can show relative height reconstructed from corrected acceleration data when its quality checks pass. Absolute height above the water is not measured.</p>
-    <p>TurnVisu starts its measurement window 1.5 seconds before the detected reversal. It ends when speed drops below the Riding threshold or no later than 10 seconds after the reversal, and includes a 1.5 second post window. Wave ride and turn counting is independent of whether a high resolution package could be stored. Priority favours the shared data stream for Loop, Jump and TurnVisu, leaving fewer slots for other additional IQ fields.</p>
-    <p><b>Surfing uses a separate setting.</b> Connect counts surf wave rides. SlideVisu provides course data for turn detection. The windsurf TurnVisu mode with Jump Data packets and the spatial 3D model wave ride view is not available for surfing.</p>
     <h3>Jumps</h3>
     <p>A jump is a leap without a loop. SurfsApp calculates the count, estimated height and airtime. Under <b>Windsurfing → Mode → Jump</b> you can choose Connect, Visu or Off.</p>
     <p><b>Jump threshold</b> sets the minimum height for a jump to be counted. The default is 0.3 m. This allows you to filter out small hops. Height is calculated from motion data and is not a direct altitude measurement.</p>
@@ -313,6 +310,7 @@
     </div>
     <h3>Loop and Jump priority</h3>
     <p>The setting <b>Priority</b> prioritises writing detailed loop and jump data. This can reduce the time required to save. However, fewer slots remain available for other additional IQ fields. Use this setting when detailed jump analysis matters more to you than having the widest possible selection of Connect metrics.</p>
+    <p><b>Tip: If you have enabled all Visu settings or mainly use the web app, switch Priority on.</b> The web app takes all details from the FIT file, and processing is about three times faster.</p>
     <h3>Marker</h3>
     <p>Press BACK during recording to set a marker, for example for a particularly good ride or a jump. The watch confirms the marker with two short vibrations. Markers can later be found on the map and in the charts in the web app. You cannot set a marker while paused.</p>
     <p>The sport specific features for wing foiling and surfing are explained separately in the <a href="../wingen/index.en.html">wing foiling guide</a> and the <a href="../surfen/index.en.html">Surfing guide</a> guide.</p>
@@ -342,6 +340,7 @@
     <p>Select a data field in the custom page configuration. If a value is not available for the selected sport or cannot yet be calculated during the session, the watch displays two dashes instead of a misleading zero.</p>
     <h2 id="a12">12 Supported watches</h2>
     <p>SurfsApp runs on Garmin watches with Connect IQ. Operation depends on whether the watch has five buttons or is a touchscreen model with two buttons. Both control methods are described in Section 2.</p>
+    <p><b>Note:</b> Depending on the watch model and Connect IQ version, some features are only available to a limited extent, for example because of missing sensors, a lower sampling rate or limited memory. Detailed recording with Visu may then be reduced or unavailable. Recording of speed, distance and heart rate is not affected.</p>
     <h3>Button operated watches</h3>
     <p>Controlled using the buttons; the touchscreen is not used.</p>
     <ul class="cols">
