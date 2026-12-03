@@ -89,6 +89,10 @@
       .form-grid{grid-template-columns:1fr}
       .access-card{padding:18px}
     }
+.features3d{margin-top:40px}.features3d h2{font-size:26px;margin:0 0 6px}.features3d .lead3d{color:var(--muted);max-width:760px;margin:0 0 18px}
+    .feat-grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+    .feat-grid video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#0c1b2a}
+    .feat-grid .capture-head{flex-direction:column;align-items:flex-start;gap:2px}
   </style>
 </head>
 <body><div class="language-switch" style="position:fixed;top:10px;right:14px;z-index:20;padding:7px 12px;background:#fff;border:1px solid #cbd5e1;border-radius:20px;font:600 14px system-ui;box-shadow:0 2px 8px #0002"><a href="index.html" onclick="localStorage.setItem(&quot;surfsapp-language&quot;,&quot;de&quot;)" style="text-decoration:none">DE</a> <span aria-hidden="true">|</span> <a href="index.en.html" onclick="localStorage.setItem(&quot;surfsapp-language&quot;,&quot;en&quot;)" style="font-weight:800;text-decoration:none">EN</a></div><script>try{localStorage.setItem("surfsapp-language","en")}catch(e){}</script>
@@ -178,6 +182,25 @@
       </div>
     </div>
     <p class="mobile-description">Three separate tabs for Sessions, Metrics and Charts. This view can be used independently of the desktop view.</p>
+  </section>
+
+  <section class="features3d" id="ansichten-3d" aria-label="3D views">
+    <h2>Jumps, loops and turns in 3D</h2>
+    <p class="lead3d">With Visu recordings the web app shows jumps and turns as a moving 3D scene with board and rig. The videos show modelled examples, not a real session.</p>
+    <div class="feat-grid">
+      <div class="capture-card">
+        <div class="capture-head"><div class="capture-title">Jump</div><div class="capture-subtitle">Flight path with take-off, landing, height, distance and sideways offset</div></div>
+        <video src="media/3d-jump.mp4" poster="media/3d-jump.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Video of the 3D view Jump"></video>
+      </div>
+      <div class="capture-card">
+        <div class="capture-head"><div class="capture-title">Loop</div><div class="capture-subtitle">Plane of rotation, angle to the water and rotation progress in the air</div></div>
+        <video src="media/3d-loop.mp4" poster="media/3d-loop.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Video of the 3D view Loop"></video>
+      </div>
+      <div class="capture-card">
+        <div class="capture-head"><div class="capture-title">Turn 3D</div><div class="capture-subtitle">Bottom turn and top turn as a path on the wave</div></div>
+        <video src="media/3d-turn.mp4" poster="media/3d-turn.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Video of the 3D view Turn 3D"></video>
+      </div>
+    </div>
   </section>
 
   <section class="access-card" id="zugang">
