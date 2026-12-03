@@ -38,8 +38,9 @@
     .capture-subtitle{font-size:13px;color:var(--muted)}
     .capture-content{padding:18px;background:#081925}
     .gif-stage{display:flex;align-items:center;justify-content:center;min-height:420px;border:1px solid #264657;border-radius:9px;background:#091d2a;overflow:hidden}
-    .gif-stage img{width:100%;height:auto;max-height:780px;object-fit:contain;display:block}
-    .gif-stage img[hidden]{display:none}
+    .gif-stage img,.gif-stage video{width:100%;height:auto;max-height:780px;object-fit:contain;display:block}
+    .gif-stage img[hidden],.gif-stage video[hidden]{display:none}
+    .gif-stage[hidden]{display:none}
     .gif-placeholder{width:100%;min-height:420px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:36px;color:var(--muted);background:linear-gradient(135deg,#0c2534,#091a27)}
     .gif-placeholder[hidden]{display:none}
     .placeholder-mark{width:60px;height:44px;border:1px solid #3c667d;border-radius:7px;display:grid;place-items:center;margin-bottom:15px;color:var(--blue);font-size:23px}
@@ -120,7 +121,7 @@
       <button type="button" data-view="desktop" aria-pressed="true">Desktop view</button>
       <button type="button" data-view="mobile" aria-pressed="false">Mobile</button>
     </div>
-    <div class="view-note">Switch between the desktop and mobile views. Original GIF recordings from the real web app are displayed in these sections.</div>
+    <div class="view-note">Switch between the desktop and mobile views. These are original recordings of the real web app with a sample session.</div>
   </div>
 
   <section class="view-panel" id="desktopView" aria-label="Desktop view">
@@ -131,12 +132,7 @@
       </div>
       <div class="capture-content">
         <div class="gif-stage">
-          <img src="media/vollansicht.gif" alt="Animated original recording of the SurfsApp desktop view" data-capture>
-          <div class="gif-placeholder" data-placeholder>
-            <div class="placeholder-mark">▣</div>
-            <strong>Original desktop GIF will be added</strong>
-            <span>The actual screen recording of the current web app will appear here. No recreated metrics or fabricated charts are used.</span>
-          </div>
+          <video src="media/vollansicht.mp4" poster="media/vollansicht.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Animated original recording of the SurfsApp desktop view" data-capture></video>
         </div>
       </div>
     </div>
@@ -154,28 +150,13 @@
         </div>
         <div class="mobile-content">
           <div class="gif-stage" data-mobile-pane="sessions">
-            <img src="media/handy-sessions.gif" alt="Animated original recording of the Sessions tab on mobile" data-capture>
-            <div class="gif-placeholder" data-placeholder>
-              <div class="placeholder-mark">▣</div>
-              <strong>Sessions on mobile</strong>
-              <span>The original GIF recording of the Sessions tab will be shown here.</span>
-            </div>
+            <video src="media/handy-sessions.mp4" poster="media/handy-sessions.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Animated original recording of the Sessions tab on mobile" data-capture></video>
           </div>
           <div class="gif-stage" data-mobile-pane="numbers" hidden>
-            <img src="media/handy-zahlen.gif" alt="Animated original recording of the Metrics tab on mobile" data-capture>
-            <div class="gif-placeholder" data-placeholder>
-              <div class="placeholder-mark">▣</div>
-              <strong>Metrics on mobile</strong>
-              <span>The original GIF recording of the Metrics tab will be shown here.</span>
-            </div>
+            <video src="media/handy-zahlen.mp4" poster="media/handy-zahlen.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Animated original recording of the Metrics tab on mobile" data-capture></video>
           </div>
           <div class="gif-stage" data-mobile-pane="charts" hidden>
-            <img src="media/handy-diagramme.gif" alt="Animated original recording of the Charts tab on mobile" data-capture>
-            <div class="gif-placeholder" data-placeholder>
-              <div class="placeholder-mark">▣</div>
-              <strong>Charts on mobile</strong>
-              <span>The original GIF recording of the Charts tab will be shown here.</span>
-            </div>
+            <video src="media/handy-diagramme.mp4" poster="media/handy-diagramme.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Animated original recording of the Charts tab on mobile" data-capture></video>
           </div>
         </div>
         <div class="mobile-homebar"><span></span></div>
