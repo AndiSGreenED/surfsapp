@@ -321,5 +321,11 @@
     }
   });
 </script>
+<script>
+(function(){var u="https://garmin-abruf.andigreen.workers.dev/api/manual/view",m=document.querySelector('meta[name="surfsapp-build"]'),b=(m&&m.content)||"0.26.0";
+function send(p){try{fetch(u,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({page:p,build:b}),keepalive:true}).catch(function(){});}catch(e){}}
+send("lite");
+})();
+</script>
 </body>
 </html>

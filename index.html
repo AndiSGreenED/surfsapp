@@ -221,5 +221,12 @@ fetch("https://garmin-abruf.andigreen.workers.dev/api/manual/view",{
  body:JSON.stringify({page:"index",build:document.querySelector('meta[name="surfsapp-build"]')?.content || "0.25.27"}),keepalive:true
 }).catch(error=>console.warn("SurfsApp Seitenaufruf konnte nicht erfasst werden.",error));
 </script>
+<script>
+// Klicks auf den FIT-Cleaner-Link zaehlen (nur hier auf der Startseite; im Cleaner selbst wird nichts gezaehlt)
+(function(){var m=document.querySelector('meta[name="surfsapp-build"]'),b=(m&&m.content)||"0.26.0";
+function hit(e){var a=e.target.closest&&e.target.closest('a[href*="Fit-Privacy-Cleaner"]');if(!a)return;
+try{fetch("https://garmin-abruf.andigreen.workers.dev/api/manual/view",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({page:"cleaner",build:b}),keepalive:true}).catch(function(){});}catch(x){}}
+document.addEventListener("click",hit);document.addEventListener("auxclick",hit);})();
+</script>
 </body>
 </html>
