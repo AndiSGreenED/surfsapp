@@ -65,7 +65,7 @@
     .access-card{margin-top:34px;background:linear-gradient(145deg,#102c3c,#0b1e2b);border:1px solid #285066;border-radius:14px;padding:24px}
     .access-card h2{font-size:23px;margin:0 0 6px}
     .access-card>p{max-width:740px;color:#b3c6d1;margin:0 0 18px}
-    .access-form{display:none;margin-top:18px;max-width:620px}
+    .access-form{display:block;margin-top:18px;max-width:620px}
     .access-form.open{display:block}
     .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
     .field label{display:block;color:#c4d3dc;font-size:13px;margin:0 0 5px}
@@ -188,8 +188,6 @@
   <section class="access-card" id="zugang">
     <h2>Zugang zur SurfsApp Web App</h2>
     <p>Die eigentliche Web App ist zugangsgeschützt. Du kannst hier einen persönlichen Zugang anfragen. Nach Prüfung wird der Zugang freigegeben und die Einladung an deine E-Mail-Adresse gesendet.</p>
-    <button class="request-btn" type="button" id="openRequest">Persönlichen Zugang anfragen</button>
-
     <form class="access-form" id="accessForm" novalidate>
       <div class="form-grid">
         <div class="field">
@@ -268,7 +266,6 @@
     document.getElementById("zugang").scrollIntoView({behavior:"smooth",block:"center"});
   }
   document.getElementById("topRequest").addEventListener("click", openAccessForm);
-  document.getElementById("openRequest").addEventListener("click", openAccessForm);
   if (location.hash === "#zugang") accessForm.classList.add("open");
 
   function showStatus(message, good) {
