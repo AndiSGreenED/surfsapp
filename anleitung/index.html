@@ -13,7 +13,7 @@ body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;max-width:900px;m
   <body><div class="language-switch"><a class="active" href="index.html" onclick="localStorage.setItem(&quot;surfsapp-language&quot;,&quot;de&quot;)">DE</a> | <a href="index.en.html" onclick="localStorage.setItem(&quot;surfsapp-language&quot;,&quot;en&quot;)">EN</a></div><script>try{if(localStorage.getItem("surfsapp-language")==="en"||(!localStorage.getItem("surfsapp-language")&&(navigator.language||"").toLowerCase().startsWith("en")))location.replace("index.en.html"+location.hash)}catch(e){}</script>
     <h1>SurfsApp</h1>
     <p class="sub">Bedienungsanleitung · Garmin Connect IQ · Windsurfen, Wingen und Surfen</p>
-    <p class="sub">Anleitungsrevision V18 · Stand: 2. Dezember 2026</p>
+    <p class="sub">Anleitungsrevision V19 · Stand: 22. Dezember 2026</p>
 <section class="support-note" aria-label="SurfsApp Weiterentwicklung">
   <strong>SurfsApp gemeinsam weiterentwickeln</strong>
   <p>Du möchtest die Weiterentwicklung unterstützen oder wünschst dir eine bestimmte Funktion? Bereinigte FIT Dateien aus echten Sessions helfen mir, sportartspezifische Funktionen zu verbessern und neue Features zu entwickeln, zum Beispiel die Erkennung spezieller Manöver. Entferne persönliche Informationen vorab mit dem <a href="https://andisgreened.github.io/Fit-Privacy-Cleaner/?lang=de">FIT Privacy Cleaner</a>. Die Möglichkeit, mir die bereinigte FIT Datei direkt zu übermitteln, wird im FIT Privacy Cleaner ergänzt.</p>
@@ -120,7 +120,7 @@ body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;max-width:900px;m
     <p>Windsurfen und Wingen können manuell oder automatisch pausieren. Bei <b>Automatic</b> pausiert die Uhr, wenn die Geschwindigkeit länger als die eingestellte Zeit unter <b>Pause unter</b> bleibt. Sobald <b>Fahrt ab</b> wieder erreicht ist, setzt die Aufnahme fort. Bei <b>Manuell</b> steuerst du Pause und Fortsetzen selbst.</p>
     <p>Beim <b>Surfen</b> wird ausschließlich manuell pausiert. Wartezeiten zwischen den Wellen bleiben dadurch Bestandteil der Session. Die Unterschiede der Grenzwerte und die Surf Zeiteinteilung erklärt die <a href="../surfen/">Surf Anleitung</a>.</p>
     <h3>Speichern bei Detailaufzeichnung</h3>
-    <p>Wenn du bei Windsurfen oder Wingen eine Detailstufe wie Visu verwendest, erfasst die Uhr zusätzliche Bewegungsdaten. Das Speichern kann deshalb länger dauern als bei einer normalen GPS Aufnahme. Lass den Speichervorgang vollständig abschließen, wenn du diese Detaildaten behalten möchten. Die Uhr zeigt an, wenn noch Daten verarbeitet werden.</p>
+    <p>Wenn du bei Windsurfen oder Wingen eine Detailstufe wie Visu verwendest, erfasst die Uhr zusätzliche Bewegungsdaten. Das Speichern kann deshalb länger dauern als bei einer normalen GPS Aufnahme. Lass den Speichervorgang vollständig abschließen, wenn du diese Detaildaten behalten möchtest. Die Uhr zeigt an, wenn noch Daten verarbeitet werden.</p>
     <h3>Marker</h3>
     <p>Ist Marker eingeschaltet, setzt du während der Aufnahme mit BACK einen Marker, zum Beispiel nach einem besonders guten Ritt oder Sprung. Die Uhr bestätigt ihn mit zwei kurzen Vibrationen. In der Pause wird kein Marker gesetzt. Die Marker lassen sich später in der Web App auf der Karte und in den Diagrammen wiederfinden.</p>
     <h3>Einstellungen während der Aufnahme</h3>
@@ -271,7 +271,7 @@ body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;max-width:900px;m
       <tr><td><b>Connect</b></td><td>Die Uhr erkennt und zählt Ereignisse und speichert die wichtigsten Kennzahlen in der Aktivität. Die Daten können in Garmin Connect und in der SurfsApp Auswertung erscheinen.</td><td>Für eine gute Übersicht mit Zählern und Bestwerten.</td></tr>
       <tr><td><b>Visu</b></td><td>Zusätzlich zu den Kennzahlen werden erweiterte Bewegungsdaten aufgezeichnet. Damit sind in der Web App detailliertere Darstellungen möglich, sofern die jeweilige Sportart diese Auswertung unterstützt.</td><td>Wenn du ein Manöver oder einen Sprung später genauer nachvollziehen möchtest.</td></tr>
     </table>
-    <p><b>Wichtig:</b> Visu ist die detailreichste Stufe. Sie erzeugt mehr Daten und kann das Speichern nach der Session verlängern. Je nach Kombination stehen weniger zusätzliche IQ Felder zur Verfügung. Für eine detaillierte Analyse musst du Visu vor Beginn der Aufnahme einschalten. Daten, die während der Session nicht erfasst wurden, lassen sich nachträglich nicht rekonstruieren.</p>
+    <p><b>Wichtig:</b> Visu ist die detailreichste Stufe. Sie erzeugt mehr Daten und kann das Speichern nach der Session verlängern. Schalte Visu am besten schon vor der Aufnahme ein. Schaltest du erst währenddessen um, gibt es die Details ab diesem Moment. Daten, die während der Session nicht erfasst wurden, lassen sich nachträglich nicht rekonstruieren.</p>
     <h3>Welche Stufe gibt es in welcher Sportart?</h3>
     <table>
       <tr><th>Sportart und Funktion</th><th>Connect</th><th>Visu</th><th>Aus</th></tr>
@@ -284,7 +284,7 @@ body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;max-width:900px;m
     <h3>IQ Felder und eigene Seiten sind nicht dasselbe</h3>
     <p><b>Eigene Seiten</b> zeigen Werte während der Aufnahme direkt auf der Uhr. <b>IQ Felder</b> werden zusätzlich in der gespeicherten Garmin Aktivität abgelegt und können dort in Garmin Connect erscheinen. Die Web App berechnet weitere Kennzahlen aus der FIT Datei und den aufgezeichneten Bewegungsdaten.</p>
     <p>Die IQ Felder sind je Sportart auswählbar. Typische Gruppen sind Geschwindigkeit, Manöver, Fahrzustände, Wellenritte, Jumps und Loops. Beim Surfen stehen stattdessen Werte zu Ritt, Paddeln und Sitzen bereit. Wähle nur die Kennzahlen, die du tatsächlich in Garmin Connect benötigst. Die Uhr zeigt an, wenn eine Auswahl mit dem gewählten Detailmodus nicht vollständig zusammenpasst.</p>
-    <p>Garmin begrenzt die Zahl der zusätzlichen IQ Felder auf 16 pro Aktivität. Einige Detailmodi benötigen selbst Platz für ihre Messwerte. Deshalb kann die Zahl der frei auswählbaren Zusatzwerte kleiner werden, wenn du mehrere Detailmodi gleichzeitig aktivierst. Die Anzeige in der IQ Felder Auswahl zeigt, wie viele Werte ausgewählt sind und wie viele Plätze zur Verfügung stehen. Nicht gespeicherte IQ Felder erscheinen nicht in Garmin Connect. Die eigentliche Auswertung in SurfsApp bleibt davon unabhängig.</p>
+    <p>Garmin begrenzt die Zahl der zusätzlichen IQ Felder auf 16 pro Aktivität. Einige Plätze belegt SurfsApp selbst, zum Beispiel für die Bewegungsdaten und das Akku-Diagramm. Wie viele Detailmodi du einschaltest, spielt dafür keine Rolle. Die Anzeige in der IQ Felder Auswahl zeigt, wie viele Werte ausgewählt sind und wie viele Plätze zur Verfügung stehen. Nicht gespeicherte IQ Felder erscheinen nicht in Garmin Connect. Die eigentliche Auswertung in SurfsApp bleibt davon unabhängig.</p>
     <h2 id="a9">9 Windsurfen: Wellenritte, Jumps, Loops und Marker</h2>
     <h3>Wellenritte</h3>
     <p>Die Uhr erkennt Wellenritte automatisch. Im Menü <b>Windsurfen → Modus → Wellenritt</b> wählst du Connect, SlideVisu, TurnVisu oder Aus.</p>
@@ -301,7 +301,7 @@ body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;max-width:900px;m
     <p><b>Jump ab</b> legt die Mindesthöhe fest, ab der ein Sprung zählt. Der Startwert beträgt 0,3 m. Kleine Hüpfer kannst du damit aus der Zählung heraushalten. Die Höhe ist eine Berechnung aus den Bewegungsdaten und keine direkte Höhenmessung.</p>
     <h3>Loops</h3>
     <p>Loops werden getrennt von normalen Jumps erfasst. Die Uhr unterscheidet Frontloop, Backloop und Double Forward. Wenn eine Zuordnung nicht sicher ist, erscheint die allgemeine Bezeichnung Loop.</p>
-    <p><b>Loop Connect</b> zählt die Loops und speichert die wichtigsten Kennzahlen. <b>Loop Visu</b> ergänzt Messdaten für die räumliche Analyse in der Web App. Unter <b>Advanced Loops</b> können bei Loop Visu zusätzliche Bewegungsdetails für anspruchsvollere Loop Formen erfasst werden.</p>
+    <p><b>Loop Connect</b> zählt die Loops und speichert die wichtigsten Kennzahlen. <b>Loop Visu</b> ergänzt Messdaten für die räumliche Analyse in der Web App. Mit <b>Adv. (25Hz)</b> im Menü Modus können bei Loop Visu zusätzliche Bewegungsdetails für anspruchsvollere Loop Formen erfasst werden.</p>
     <h3>So sieht es in der Web App aus</h3>
     <p>Mit Visu Aufnahmen zeigt die Web App Jumps, Loops und Turns als bewegte 3D Ansicht. Die Bilder zeigen modellierte Beispiele. Kurze Videos dazu findest du in der <a href="../lite/#ansichten-3d">SurfsApp Lite</a>.</p>
     <div class="web-3d-gallery">
@@ -318,9 +318,6 @@ body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;max-width:900px;m
         <figcaption><b>Turn 3D (TurnVisu)</b>Bottom Turn und Top Turn als Bahn auf der Welle.</figcaption>
       </figure>
     </div>
-    <h3>Priorität Loop und Jump</h3>
-    <p>Die Einstellung <b>Priorität</b> bevorzugt das Schreiben der detaillierten Loop und Jump Daten. Das kann die Wartezeit beim Speichern verkürzen. Dafür stehen weniger Plätze für andere zusätzliche IQ Felder zur Verfügung. Nutze die Einstellung vor allem dann, wenn dir die detaillierte Sprunganalyse wichtiger ist als eine möglichst große Auswahl an Connect Kennzahlen.</p>
-    <p><b>Tipp: Hast du alle Visu Einstellungen aktiviert oder nutzt du vor allem die Web App, schalte Priorität ein.</b> Die Web App holt sich alle Details aus der FIT Datei, und die Verarbeitung ist etwa dreimal so schnell.</p>
     <h3>Marker</h3>
     <p>Mit BACK setzt du während der Aufnahme einen Marker, zum Beispiel für einen besonders guten Ritt oder einen Sprung. Die Uhr bestätigt den Marker mit zwei kurzen Vibrationen. Marker lassen sich später in der Web App auf der Karte und in den Diagrammen wiederfinden. In einer Pause kann kein Marker gesetzt werden.</p>
     <p>Die sportartspezifischen Funktionen für Wingen und Surfen sind in den <a href="../wingen/">Wingen Hinweisen</a> und der <a href="../surfen/">Surf Anleitung</a> getrennt erklärt.</p>
