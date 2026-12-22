@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="surfsapp-manual-revision" content="V10">
-  <meta name="surfsapp-build" content="0.25.24">
+  <meta name="surfsapp-manual-revision" content="V11">
+  <meta name="surfsapp-build" content="0.27.0">
   <title>Surfen mit SurfsApp</title>
   <style>.language-switch{position:fixed;top:10px;right:14px;z-index:20;padding:7px 12px;background:#fff;border:1px solid #cbd5e1;border-radius:20px;font:600 14px system-ui;box-shadow:0 2px 8px #0002}.language-switch a{text-decoration:none}.language-switch .active{font-weight:800;color:#0055ff}
 
@@ -24,7 +24,7 @@
 <body><div class="language-switch"><a class="active" href="index.html" onclick="localStorage.setItem(&quot;surfsapp-language&quot;,&quot;de&quot;)">DE</a> | <a href="index.en.html" onclick="localStorage.setItem(&quot;surfsapp-language&quot;,&quot;en&quot;)">EN</a></div><script>try{if(localStorage.getItem("surfsapp-language")==="en"||(!localStorage.getItem("surfsapp-language")&&(navigator.language||"").toLowerCase().startsWith("en")))location.replace("index.en.html"+location.hash)}catch(e){}</script>
   <h1>Surfen mit SurfsApp</h1>
   <p class="sub">Bedienungsanleitung für Surf Sessions auf der Garmin Uhr</p>
-  <p class="sub">Anleitungsrevision V10 · Stand: 27.11.2026</p>
+  <p class="sub">Anleitungsrevision V11 · Stand: 22.12.2026 · ab Uhr Version 0.27</p>
 <section class="support-note" aria-label="SurfsApp Weiterentwicklung">
   <strong>SurfsApp gemeinsam weiterentwickeln</strong>
   <p>Du möchtest die Weiterentwicklung unterstützen oder wünschst dir eine bestimmte Funktion? Bereinigte FIT Dateien aus echten Sessions helfen mir, sportartspezifische Funktionen zu verbessern und neue Features zu entwickeln, zum Beispiel die Erkennung spezieller Manöver. Entferne persönliche Informationen vorab mit dem <a href="https://andisgreened.github.io/Fit-Privacy-Cleaner/?lang=de">FIT Privacy Cleaner</a>. Die Möglichkeit, mir die bereinigte FIT Datei direkt zu übermitteln, wird im FIT Privacy Cleaner ergänzt.</p>
@@ -33,7 +33,7 @@
     <ol>
       <li><a href="#start">Session starten</a></li>
       <li><a href="#zeiten">Wie SurfsApp die Session einteilt</a></li>
-      <li><a href="#seiten">Die vier Surf Seiten</a></li>
+      <li><a href="#seiten">Die fünf Surf Seiten</a></li>
       <li><a href="#modus">Wellenritt und Detailstufen</a></li>
       <li><a href="#einstellungen">Surf Einstellungen</a></li>
       <li><a href="#pause">Pause, Marker und Speichern</a></li>
@@ -68,42 +68,54 @@
     <tr><td>Ab 2,5 bis unter 6,5 km/h</td><td><b>Paddeln</b></td><td>Bewegung unterhalb der eingestellten Rittgeschwindigkeit.</td></tr>
     <tr><td>Ab 6,5 km/h</td><td><b>Ritt</b></td><td>Die Zeit wird als Rittzeit gezählt.</td></tr>
   </table>
-  <p>Die Grenzwerte steuern die Zeitanteile. Die Wellenzählung ist eine zusätzliche Erkennung und kann deshalb von der reinen Rittzeit abweichen. Ein Abschnitt wird nicht allein deshalb als Wellenritt gezählt, weil die Geschwindigkeit kurz über der Rittgrenze liegt.</p>
+  <p>Die Grenzwerte steuern die Zeitanteile. Die Wellenzählung ist eine zusätzliche Erkennung und kann deshalb von der reinen Rittzeit abweichen. Eine Welle zählt erst, wenn sie dich ein paar Sekunden trägt.</p>
 
-  <h2 id="seiten">3 Die vier Surf Seiten</h2>
-  <p>Während der Aufnahme blätterst du mit HOCH und RUNTER beziehungsweise durch Wischen auf einer unterstützten Touch Uhr. Unter <b>Surfen → Seiten</b> kannst du jede der vier Surf Seiten ein oder ausschalten. Mindestens eine eigene oder feste Surf Seite sollte aktiv bleiben.</p>
+  <h2 id="seiten">3 Die fünf Surf Seiten</h2>
+  <p>Während der Aufnahme blätterst du mit HOCH und RUNTER beziehungsweise durch Wischen auf einer unterstützten Touch Uhr. Unter <b>Surfen → Seiten</b> schaltest du jede Seite einzeln ein oder aus.</p>
   <div class="grid">
-    <figure><img src="img/surf-live.svg" alt="Surf Live Anzeige"><figcaption><b>SURF LIVE</b><br>Aktive Zeit, Paddelzeit, Rittzeit, Wellenzahl und Sitzzeit. Der Pulszonenbogen ergänzt die Live Anzeige.</figcaption></figure>
-    <figure><img src="img/surf-waves.svg" alt="Surf Wellen Anzeige"><figcaption><b>WELLEN</b><br>Vorläufige Wellenzahl, längster Ritt, beste Durchschnittsgeschwindigkeit und Strecke des längsten Ritts.</figcaption></figure>
-    <figure><img src="img/surf-turns.svg" alt="Surf Turns Anzeige"><figcaption><b>TURNS</b><br>Die Seite ist als eigener Anzeigebereich vorgesehen. Separate Turn und Slide Werte werden dort derzeit nicht angezeigt.</figcaption></figure>
-    <figure><img src="img/surf-session.svg" alt="Surf Session Anzeige"><figcaption><b>SURF SESSION</b><br>Gesamtstrecke, Höchstgeschwindigkeit sowie durchschnittliche und maximale Herzfrequenz.</figcaption></figure>
+    <figure><img src="img/uhr-surf-live.png" alt="Live"><figcaption><b>Live</b><br>Zeit, Wellen, Turns und Tempo gleich groß auf einen Blick. Der Bogen unten zeigt deine Pulszone.</figcaption></figure>
+    <figure><img src="img/uhr-surf-turns.png" alt="Turns"><figcaption><b>Turns</b><br>Alle Turns der Session, getrennt nach Snaps und Carves, dazu Turns und Dauer deiner letzten Welle.</figcaption></figure>
+    <figure><img src="img/uhr-surf-aufstehen.png" alt="Aufstehen"><figcaption><b>Aufstehen</b><br>Deine Quote beim Aufstehen, die Zahl der Versuche und wie der letzte ausging: Steht! oder Wipeout.</figcaption></figure>
+    <figure><img src="img/uhr-surf-wellen.png" alt="Beste Wellen"><figcaption><b>Beste Wellen</b><br>Längste Welle nach Zeit und Metern, höchstes Tempo, längster Trim und die meisten Turns auf einer Welle.</figcaption></figure>
+    <figure><img src="img/uhr-surf-session.png" alt="Session"><figcaption><b>Session</b><br>Zeit im Ritt, beim Paddeln und im Sitzen, Strecke und höchster Puls.</figcaption></figure>
   </div>
-  <p>Die Wellenzahl auf der Uhr ist während der Session vorläufig. Die abschließende Auswertung kann einzelne Abschnitte anders bewerten. Das ist besonders bei GPS Empfang, langsamem Paddeln und wechselndem Tempo zu berücksichtigen.</p>
+  <p>Die Zahlen laufen während der Session mit. Turns und Bestwerte einer Welle stehen wenige Sekunden nach ihrem Ende fest.</p>
+  <h3 id="begriffe">Was die Begriffe bedeuten</h3>
+  <table>
+    <tr><th>Begriff</th><th>Bedeutung</th></tr>
+    <tr><td><b>Welle</b></td><td>Du hast sie erwischt und sie trägt dich ein paar Sekunden. Angepaddelte Wellen, die durchlaufen, zählen nicht. Einen Turn brauchst du nicht.</td></tr>
+    <tr><td><b>Turn</b></td><td>Du fährst an der Welle entlang, ziehst einen Haken und kommst zurück. Der Schwung zu Beginn, mit dem du in die Fahrt entlang der Welle gehst, zählt nicht mit.</td></tr>
+    <tr><td><b>Snap</b></td><td>Ein kurzer, schneller Turn.</td></tr>
+    <tr><td><b>Carve</b></td><td>Ein lang gezogener Turn.</td></tr>
+    <tr><td><b>Trim</b></td><td>So lange bist du am Stück entlang der Welle gefahren, ohne Turn. Für Longboarder oft die schönste Zahl der Session.</td></tr>
+  </table>
+  <h3 id="aufstehen">Aufstehen: dein Fortschritt als Quote</h3>
+  <p>Gerade am Anfang entscheidet das Aufstehen. SurfsApp zählt deine Versuche auf erwischten Wellen: Bleibst du nach dem Abdrücken ein paar Sekunden in Fahrt, steht der Versuch. Ist die Fahrt gleich wieder vorbei, zählt er als Wipeout. Wellen, die du nicht erwischst, verschlechtern deine Quote nicht.</p>
+  <p>So siehst du von Session zu Session, wie du besser wirst. Brauchst du die Anzeige nicht mehr, schalte sie unter <b>Surfen → Seiten → Aufstehen</b> aus.</p>
+  <p class="note">Die Erkennung ist neu und wird mit echten Sessions weiter verbessert. Einzelne Versuche können anders gezählt werden, als du sie erlebt hast.</p>
 
   <h2 id="modus">4 Wellenritt und Detailstufen</h2>
   <p>Unter <b>Surfen → Modus → Wellenritt</b> wählst du, wie umfangreich die Wellenritt Erkennung arbeiten soll. Die Auswahl betrifft nur die Surf Sportart.</p>
   <table>
     <tr><th>Stellung</th><th>Was sie leistet</th><th>Wann sie sinnvoll ist</th></tr>
-    <tr><td><b>Connect</b></td><td>Erkennt und zählt Wellenritte. Die Uhr verwendet die eingestellte Rittgeschwindigkeit sowie die Turn Erkennung. Die wichtigsten Wellenwerte stehen auf der Uhr und in der Sessionauswertung zur Verfügung.</td><td>Für die normale Surf Aufzeichnung und eine Übersicht der Wellen.</td></tr>
-    <tr><td><b>Visu</b></td><td>Wie Connect, zusätzlich werden detailliertere Drehungsdaten erfasst. Diese Daten unterstützen die Bewegungserkennung während des Ritts.</td><td>Wenn du neben den Standardwerten auch zusätzliche Bewegungsdaten erfassen möchtest.</td></tr>
-    <tr><td><b>Aus</b></td><td>Die Wellenritt Zählung auf der Uhr wird ausgeschaltet. GPS Strecke, Zeit, Tempo und Herzfrequenz werden weiterhin aufgezeichnet. Die Web App kann Abschnitte weiterhin anhand der GPS Daten auswerten.</td><td>Wenn du nur die grundlegende Session aufzeichnen möchten.</td></tr>
+    <tr><td><b>Connect</b></td><td>Erkennt Wellen, Turns und Aufstehen und zeigt alle Werte auf der Uhr.</td><td>Wenn dir die Zahlen auf der Uhr reichen.</td></tr>
+    <tr><td><b>Visu</b></td><td>Wie Connect, zusätzlich speichert die Uhr deine Bewegung mit. Damit zeigt die Web App jeden Turn einzeln, dazu Snaps, Carves, Trim und deine Aufsteh-Quote.</td><td>Startwert. Empfohlen, wenn du deine Session in der Web App ansiehst.</td></tr>
+    <tr><td><b>Aus</b></td><td>Die Wellenritt Zählung auf der Uhr wird ausgeschaltet. GPS Strecke, Zeit, Tempo und Herzfrequenz werden weiterhin aufgezeichnet. Die Web App kann Abschnitte weiterhin anhand der GPS Daten auswerten.</td><td>Wenn du nur die grundlegende Session aufzeichnen möchtest.</td></tr>
   </table>
-  <p>Ein gezählter Wellenritt setzt einen ausreichend schnellen Abschnitt und mindestens eine erkannte Turn Bewegung voraus. Die dafür verwendeten Bewegungsgrenzen lassen sich unter Defaults einstellen.</p>
-  <p><b>Wichtig zur TURNS Seite:</b> Die Detailstufe Visu ergänzt die Aufzeichnung um Drehungsdaten. Die separate TURNS Seite zeigt derzeit aber noch keine eigenständige Turn oder Slide Statistik. Die zusätzlichen Werte sollten deshalb nicht mit einer bereits verfügbaren vollständigen Turn Analyse verwechselt werden.</p>
+  <p>Du kannst auch während der Aufnahme zwischen Connect und Visu umschalten.</p>
 
   <h2 id="einstellungen">5 Surf Einstellungen</h2>
   <p>Öffne auf einer Uhr mit fünf Tasten die Einstellungen mit HOCH lang. Bei einer vívoactive 4 wählst du auf der Startseite den Eintrag <b>Einstellungen</b>. Danach wählst du <b>Surfen</b>.</p>
   <table>
     <tr><th>Bereich</th><th>Einstellung</th><th>Startwert</th><th>Wofür sie verwendet wird</th></tr>
-    <tr><td><b>Modus</b></td><td>Wellenritt</td><td>Connect</td><td>Legt die Detailstufe der Wellenritt Erkennung fest: Connect, Visu oder Aus.</td></tr>
+    <tr><td><b>Modus</b></td><td>Wellenritt</td><td>Visu</td><td>Legt die Detailstufe der Wellenritt Erkennung fest: Connect, Visu oder Aus.</td></tr>
     <tr><td><b>Defaults</b></td><td>Gleitschwelle</td><td>6,5 km/h</td><td>Ab dieser Geschwindigkeit zählt die Zeit als Rittzeit.</td></tr>
     <tr><td><b>Defaults</b></td><td>Paddelschwelle</td><td>2,5 km/h</td><td>Ab dieser Geschwindigkeit zählt die Zeit als Paddelzeit. Darunter zählt sie als Sitzzeit.</td></tr>
-    <tr><td><b>Defaults</b></td><td>Turn Rate</td><td>25°/s</td><td>Legt fest, wie schnell die Drehbewegung mindestens sein muss, um als Turn Beginn erkannt zu werden.</td></tr>
-    <tr><td><b>Defaults</b></td><td>Turn Winkel</td><td>45°</td><td>Legt fest, welcher Mindest Drehwinkel für einen erkannten Turn erreicht werden muss.</td></tr>
-    <tr><td><b>Seiten</b></td><td>Live, Wellen, Turns, Session</td><td>Alle an</td><td>Schaltet die festen Surf Seiten ein oder aus.</td></tr>
+    <tr><td><b>Defaults</b></td><td>Turn Winkel</td><td>30°</td><td>So weit musst du mindestens drehen, damit ein Turn zählt.</td></tr>
+    <tr><td><b>Seiten</b></td><td>Live, Turns, Aufstehen, Wellen, Session</td><td>Alle an</td><td>Schaltet die festen Surf Seiten ein oder aus.</td></tr>
     <tr><td><b>IQ Felder</b></td><td>Surf Kennzahlen</td><td>Auswahl</td><td>Legt fest, welche zusätzlichen Surf Werte in der Garmin Aktivität gespeichert werden.</td></tr>
   </table>
-  <p>Die Startwerte sind ein sinnvoller Ausgangspunkt. Eine niedrigere Gleitschwelle erhöht die gezählte Rittzeit. Eine niedrigere Paddelschwelle ordnet mehr Zeit dem Paddeln statt dem Sitzen zu. Turn Rate und Turn Winkel beeinflussen die Erkennung von Drehbewegungen für die Wellenzählung.</p>
+  <p>Die Startwerte sind ein sinnvoller Ausgangspunkt. Eine niedrigere Gleitschwelle erhöht die gezählte Rittzeit. Eine niedrigere Paddelschwelle ordnet mehr Zeit dem Paddeln statt dem Sitzen zu. Mit einem kleineren Turn Winkel zählen auch kleine Haken, mit einem größeren nur deutliche Turns.</p>
   <p>Die Einstellungen für Windsurfen und Wingen bleiben davon unabhängig. Den Wellenritt Modus kannst du während der Aufnahme direkt zwischen Connect und Visu umschalten. Andere Änderungen während einer laufenden Aufnahme werden für die nächste Session vorgemerkt. Zeigt die Uhr <b>Umschaltung bei neuer Session</b>, gilt der neue Wert nicht rückwirkend.</p>
 
   <h2 id="pause">6 Pause, Marker und Speichern</h2>
@@ -118,28 +130,38 @@
   <h2 id="auswertung">7 Auswertung auf Uhr und Web App</h2>
   <h3>Auf der Uhr</h3>
   <p>Nach dem Speichern zeigt SurfsApp die Session Zusammenfassung. Du kannst die Seiten mit HOCH und RUNTER durchblättern. Über <b>Letzte Session</b> auf der Startseite lässt sich die letzte Auswertung erneut öffnen.</p>
-  <ul>
-    <li><b>Zeiten:</b> Gesamtdauer, aktive Zeit und Pausen.</li>
-    <li><b>Surf Werte:</b> Sitzen, Paddeln und Rittzeit sowie die erkannten Wellenwerte.</li>
-    <li><b>Session:</b> Gesamtstrecke, Höchstgeschwindigkeit und Herzfrequenz.</li>
-    <li><b>Summe:</b> Gesamtwerte über die gespeicherten Surf Sessions.</li>
-  </ul>
+  <div class="grid">
+    <figure><img src="img/uhr-surf-ende-wellen.png" alt="Wellen"><figcaption><b>Wellen</b><br>Anzahl, längste Welle, höchstes Tempo und Trim.</figcaption></figure>
+    <figure><img src="img/uhr-surf-ende-turns.png" alt="Turns"><figcaption><b>Turns</b><br>Turns, Snaps, Carves und Turns je Welle.</figcaption></figure>
+    <figure><img src="img/uhr-surf-ende-aufstehen.png" alt="Aufstehen"><figcaption><b>Aufstehen</b><br>Quote, gestanden und Versuche.</figcaption></figure>
+  </div>
+  <p>Danach folgen die Zeiten (Gesamt, Ritt, Paddeln, Sitzen), die Session (Strecke, höchstes Tempo, höchster Puls) und die Summe aller Surf Sessions.</p>
   <h3>In der SurfsApp Web App</h3>
-  <p>Öffne die <a href="https://surfsapp.pages.dev/" target="_blank" rel="noopener">SurfsApp Web App</a> und wähle deine Surf Session in der Sessionsliste aus. Die Web App bietet eine Karte mit GPS Strecke, Zahlen zu Zeit, Tempo und Strecke sowie Diagramme über den Verlauf. Erkannte Wellenabschnitte und die zugehörigen Werte werden in den Surf Ansichten dargestellt, sofern die Daten dafür vorhanden sind.</p>
+  <p>Öffne die <a href="https://surfsapp.pages.dev/" target="_blank" rel="noopener">SurfsApp Web App</a> und wähle deine Surf Session in der Sessionsliste aus. Die Web App bietet eine Karte mit GPS Strecke, Zahlen zu Zeit, Tempo und Strecke sowie Diagramme über den Verlauf. </p>
+  <p>Hast du mit <b>Visu</b> aufgezeichnet, siehst du außerdem:</p>
+  <ul>
+    <li><b>Kacheln:</b> Turns mit Snaps und Carves, Aufsteh-Quote und längster Trim.</li>
+    <li><b>Wellenliste:</b> jede Welle mit Dauer, Strecke, Tempo, Turns, Snaps, Carves, Trim und ob du gestanden hast.</li>
+    <li><b>Details je Welle:</b> jeder Turn einzeln in Tabelle, Karte und 3D Ansicht.</li>
+    <li><b>Auswertung:</b> deine Aufsteh-Quote Monat für Monat und die Bestwerte aller Sessions.</li>
+  </ul>
+  <p>Aufnahmen mit <b>Connect</b> zeigen Wellen, Zeiten und Tempo ohne diese Turn Werte.</p>
   <p>Für das Tempo nutzt die Web App beim Surfen das genaue Tempo, das die Uhr während der Aufnahme misst. Garmin glättet das Tempo beim Surfen stark, kurze schnelle Abschnitte würden sonst zu langsam erscheinen. In Garmin Connect siehst du dieses Tempo im Diagramm <b>Wellenritt-Tempo</b>. Es zeigt das Tempo, sobald du schneller als die Paddelschwelle bist, darunter 0. Dafür darf der Wellenritt Modus nicht auf <b>Aus</b> stehen, und unter <b>IQ Felder</b> muss <b>Wellen-Diagramm</b> eingeschaltet sein (Startwert). Sonst nutzt die Web App das Tempo von Garmin.</p>
   <p>Beim Surfen werden die Fahrzustände als Sitzen, Paddeln und Ritt dargestellt. Windsurf Kennzahlen wie Halsen, Gleiten, Loops und Slides werden nicht auf die Surf Session übertragen. Auf schmalen Bildschirmen wechselst du über die unteren Reiter zwischen Sessions, Zahlen und Diagrammen.</p>
   <p class="note">Die Web App kann GPS, Geschwindigkeit, Zeit und Herzfrequenz auswerten. Zusätzliche Bewegungsdetails müssen während der Aufnahme mit dem passenden Modus erfasst werden. Nachträglich lassen sie sich nicht aus einer normalen GPS Spur rekonstruieren.</p>
 
   <h2 id="abstimmen">8 Erkennung sinnvoll abstimmen</h2>
-  <p>Beginne mit den Standardwerten. Vergleiche nach mehreren Sessions die erkannte Rittzeit und Wellenzahl mit deiner Erinnerung. Ändere jeweils nur einen Grenzwert, damit du die Wirkung beurteilen können.</p>
+  <p>Beginne mit den Standardwerten. Vergleiche nach mehreren Sessions die erkannte Rittzeit und Wellenzahl mit deiner Erinnerung. Ändere jeweils nur einen Grenzwert, damit du die Wirkung beurteilen kannst.</p>
   <table>
     <tr><th>Beobachtung</th><th>Mögliche Anpassung</th></tr>
     <tr><td>Die Rittzeit ist deutlich zu kurz.</td><td>Die Gleitschwelle vorsichtig verringern.</td></tr>
     <tr><td>Zu viel Zeit wird als Ritt statt als Paddeln gezählt.</td><td>Die Gleitschwelle etwas erhöhen.</td></tr>
     <tr><td>Zu viel Zeit wird als Paddeln statt als Sitzen gezählt.</td><td>Die Paddelschwelle leicht verringern.</td></tr>
     <tr><td>Zu wenig Zeit wird als Paddeln gezählt.</td><td>Die Paddelschwelle leicht erhöhen.</td></tr>
-    <tr><td>Wellenabschnitte werden nicht als Wellenritt gezählt.</td><td>Prüfe Gleitschwelle, Turn Rate und Turn Winkel. Ändere nur einen Wert nach dem anderen.</td></tr>
-    <tr><td>Es werden zu viele Wellenritte gezählt.</td><td>Prüfe zuerst, ob die Gleitschwelle zu niedrig ist. Erhöhe bei Bedarf Turn Rate oder Turn Winkel.</td></tr>
+    <tr><td>Wellenabschnitte werden nicht als Wellenritt gezählt.</td><td>Die Gleitschwelle vorsichtig verringern.</td></tr>
+    <tr><td>Es werden zu viele Wellenritte gezählt.</td><td>Die Gleitschwelle etwas erhöhen.</td></tr>
+    <tr><td>Kleine Turns fehlen.</td><td>Den Turn Winkel verringern.</td></tr>
+    <tr><td>Es werden zu viele Turns gezählt.</td><td>Den Turn Winkel erhöhen.</td></tr>
   </table>
   <p>GPS Geschwindigkeit ist eine Messgröße und keine direkte Messung der Wellenbewegung. Kurze GPS Aussetzer, sehr langsames Paddeln und wechselnde Bedingungen können die Einordnung beeinflussen. Nutze die Einstellungen deshalb als Abstimmung für deine üblichen Bedingungen, nicht als universelle Grenze für jeden Spot.</p>
 
@@ -148,7 +170,7 @@
     fetch("https://garmin-abruf.andigreen.workers.dev/api/manual/view", {
       method:"POST",
       headers:{"content-type":"application/json"},
-      body:JSON.stringify({page:"surfen",build:document.querySelector('meta[name="surfsapp-build"]')?.content || "0.25.24"}),
+      body:JSON.stringify({page:"surfen",build:document.querySelector('meta[name="surfsapp-build"]')?.content || "0.27.0"}),
       keepalive:true
     }).catch(error=>console.warn("SurfsApp Seitenaufruf konnte nicht erfasst werden.",error));
   </script>
