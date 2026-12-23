@@ -94,13 +94,18 @@
     .feat-grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
     .feat-grid video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#0c1b2a}
     .feat-grid .capture-head{flex-direction:column;align-items:flex-start;gap:2px}
+    /* 23.12.2026: Sprachschalter im Kopf, verdeckt „Zugang anfragen“ nicht mehr */
+    .topbar .language-switch{position:static!important;background:transparent;border:1px solid #285066;border-radius:20px;padding:7px 12px;font:600 14px system-ui;color:#8fb0c2;box-shadow:none;white-space:nowrap}.topbar .language-switch a{color:#dcebf3;text-decoration:none}.topbar .language-switch a.active{color:#55b6df;font-weight:800}
+    @media(max-width:700px){.topbar{gap:8px;padding:0 12px}.topright{gap:8px}.topbar .brand{font-size:18px;gap:6px}.topbar .language-switch{padding:6px 8px;font-size:13px}.topbar .request-btn{padding-left:10px;padding-right:10px;font-size:14px;white-space:nowrap}}
+    @media(max-width:385px){.topbar .brand span{display:none}}
   </style>
 </head>
-<body><div class="language-switch"><a class="active" href="index.html" onclick="localStorage.setItem(&quot;surfsapp-language&quot;,&quot;de&quot;)">DE</a> | <a href="index.en.html" onclick="localStorage.setItem(&quot;surfsapp-language&quot;,&quot;en&quot;)">EN</a></div><script>try{if(localStorage.getItem("surfsapp-language")==="en"||(!localStorage.getItem("surfsapp-language")&&(navigator.language||"").toLowerCase().startsWith("en")))location.replace("index.en.html"+location.hash)}catch(e){}</script>
+<body><script>try{if(localStorage.getItem("surfsapp-language")==="en"||(!localStorage.getItem("surfsapp-language")&&(navigator.language||"").toLowerCase().startsWith("en")))location.replace("index.en.html"+location.hash)}catch(e){}</script>
 <header class="topbar">
   <a class="brand" href="../"><img src="../symbol.png?v=3" alt=""><span>SurfsApp</span></a>
   <div class="topright">
     <a class="small-link" href="../anleitung/">Bedienungsanleitung</a>
+    <div class="language-switch"><a class="active" href="index.html" onclick="localStorage.setItem(&quot;surfsapp-language&quot;,&quot;de&quot;)">DE</a> | <a href="index.en.html" onclick="localStorage.setItem(&quot;surfsapp-language&quot;,&quot;en&quot;)">EN</a></div>
     <button class="request-btn" type="button" id="topRequest">Zugang anfragen</button>
   </div>
 </header>
