@@ -12,7 +12,7 @@
   <body><div class="language-switch" style="position:fixed;top:10px;right:14px;z-index:20;padding:7px 12px;background:#fff;border:1px solid #cbd5e1;border-radius:20px;font:600 14px system-ui;box-shadow:0 2px 8px #0002"><a href="index.html" onclick="localStorage.setItem(&quot;surfsapp-language&quot;,&quot;de&quot;)" style="text-decoration:none">DE</a> <span aria-hidden="true">|</span> <a href="index.en.html" onclick="localStorage.setItem(&quot;surfsapp-language&quot;,&quot;en&quot;)" style="font-weight:800;text-decoration:none">EN</a></div><script>try{localStorage.setItem("surfsapp-language","en")}catch(e){}</script>
     <h1>SurfsApp</h1>
     <p class="sub">User guide · Garmin Connect IQ · Windsurfing, Wing Foiling and Surfing</p>
-    <p class="sub">Guide revision V19 · Updated: 22 December 2026</p>
+    <p class="sub">Guide revision V20 · Updated: 23 December 2026</p>
 <section class="support-note" aria-label="SurfsApp development">
   <strong>Help develop SurfsApp</strong>
   <p>Would you like to support development or request a particular feature? Sanitized FIT files from real sessions help improve sport specific functions and develop new features, such as detecting specific manoeuvres. Remove personal information first using the <a href="https://andisgreened.github.io/Fit-Privacy-Cleaner/index.en.html">FIT Privacy Cleaner</a>. The option to send me the sanitized FIT file directly will be added to the FIT Privacy Cleaner.</p>
@@ -31,6 +31,7 @@
         <li><a href="#a10">Analysis in the web app</a></li>
         <li><a href="#a11">Data fields for custom pages</a></li>
         <li><a href="#a12">Supported watches</a></li>
+        <li><a href="#a13">Debug log</a></li>
       </ol>
     </nav>
     <h2 id="a1">1 Overview and sports</h2>
@@ -238,7 +239,7 @@
       <tr><td><b>Defaults</b></td><td>Contains the speed thresholds and pause settings for the selected sport.</td></tr>
       <tr><td><b>Pages</b></td><td>Enables or disables fixed sport pages and custom pages.</td></tr>
       <tr><td><b>IQ fields</b></td><td>Selects which additional metrics are saved in the activity as Garmin Connect IQ fields.</td></tr>
-      <tr><td><b>System</b></td><td>Language, satellites, Connect fields, markers and battery chart.</td></tr>
+      <tr><td><b>System</b></td><td>Language, satellites, Connect fields, markers, battery chart and debug log (section 13).</td></tr>
     </table>
     <h3>Satellites</h3>
     <p>Under <b>System</b> &gt; <b>Satellites</b> you choose which satellite systems the watch uses for the GPS track. More systems improve accuracy, especially near the shore, but use more battery.</p>
@@ -381,6 +382,25 @@
       <li>vívoactive 6</li>
     </ul>
     <p>The display adapts to the watch screen size. The images in this guide show a round watch with a 260 × 260 pixel display.</p>
+    <h2 id="a13">13 Debug log</h2>
+    <p>The debug log helps with troubleshooting. During recording, the watch writes short, time-stamped lines to a text file. It does not create this file itself: you create it once on your computer. Without the file nothing is written, but recording still works normally.</p>
+    <h3>Creating the log file</h3>
+    <ol>
+      <li>Start SurfsApp on the watch, change any setting and close the app again. The watch then saves the app data.</li>
+      <li>Connect the watch to your computer with the USB cable.</li>
+      <li>Find the app's file name. It consists of eight letters and digits and can differ from watch to watch. There are two ways:
+        <ul>
+          <li><b>Using the app data:</b> Open <b>GARMIN</b> &gt; <b>APPS</b> &gt; <b>DATA</b> and sort by date modified. The most recently changed file ending in <b>.DAT</b> belongs to SurfsApp.</li>
+          <li><b>Using the device list:</b> Copy <b>GARMIN</b> &gt; <b>GARMINDEVICE.XML</b> to your computer, open the copy in a text editor and search for <b>SurfsApp</b>. The same entry contains the file name ending in <b>.PRG</b>.</li>
+        </ul>
+      </li>
+      <li>On your computer, create an empty text file with exactly this name and the extension <b>.TXT</b>. Example: <b>AB123456.DAT</b> or <b>AB123456.PRG</b> needs <b>AB123456.TXT</b>. On Windows, show file extensions so that the file is not accidentally called <b>AB123456.TXT.txt</b>.</li>
+      <li>Copy the file to the folder <b>GARMIN</b> &gt; <b>APPS</b> &gt; <b>LOGS</b> on the watch. If the <b>LOGS</b> folder does not exist, create it.</li>
+      <li>Disconnect the watch and check in the settings under <b>System</b> that <b>Debug log</b> is switched on.</li>
+    </ol>
+    <h3>Reading the log file</h3>
+    <p>Make a recording, connect the watch to your computer again and open the text file in the <b>LOGS</b> folder. The file holds only a small amount of text. When it is full, the older lines are in a file with the same name and the extension <b>.BAK</b>. If an app crashes, the watch also records this in the file <b>CIQ_LOG.YML</b> in the same folder.</p>
+    <p><b>Is the file still empty?</b> The name is usually wrong. It can change after the app is reinstalled. Check it as described in step 3.</p>
     <p class="foot">SurfsApp is free. <a href="../?lang=en">Back to the SurfsApp home page</a></p>
     <script>
       fetch("https://garmin-abruf.andigreen.workers.dev/api/manual/view", {

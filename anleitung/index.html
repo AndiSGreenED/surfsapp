@@ -13,7 +13,7 @@ body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;max-width:900px;m
   <body><div class="language-switch"><a class="active" href="index.html" onclick="localStorage.setItem(&quot;surfsapp-language&quot;,&quot;de&quot;)">DE</a> | <a href="index.en.html" onclick="localStorage.setItem(&quot;surfsapp-language&quot;,&quot;en&quot;)">EN</a></div><script>try{if(localStorage.getItem("surfsapp-language")==="en"||(!localStorage.getItem("surfsapp-language")&&(navigator.language||"").toLowerCase().startsWith("en")))location.replace("index.en.html"+location.hash)}catch(e){}</script>
     <h1>SurfsApp</h1>
     <p class="sub">Bedienungsanleitung · Garmin Connect IQ · Windsurfen, Wingen und Surfen</p>
-    <p class="sub">Anleitungsrevision V19 · Stand: 22. Dezember 2026</p>
+    <p class="sub">Anleitungsrevision V20 · Stand: 23. Dezember 2026</p>
 <section class="support-note" aria-label="SurfsApp Weiterentwicklung">
   <strong>SurfsApp gemeinsam weiterentwickeln</strong>
   <p>Du möchtest die Weiterentwicklung unterstützen oder wünschst dir eine bestimmte Funktion? Bereinigte FIT Dateien aus echten Sessions helfen mir, sportartspezifische Funktionen zu verbessern und neue Features zu entwickeln, zum Beispiel die Erkennung spezieller Manöver. Entferne persönliche Informationen vorab mit dem <a href="https://andisgreened.github.io/Fit-Privacy-Cleaner/?lang=de">FIT Privacy Cleaner</a>. Die Möglichkeit, mir die bereinigte FIT Datei direkt zu übermitteln, wird im FIT Privacy Cleaner ergänzt.</p>
@@ -32,6 +32,7 @@ body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;max-width:900px;m
         <li><a href="#a10">Auswertung in der Web App</a></li>
         <li><a href="#a11">Datenfelder für eigene Seiten</a></li>
         <li><a href="#a12">Unterstützte Uhren</a></li>
+        <li><a href="#a13">Debug-Protokoll</a></li>
       </ol>
     </nav>
     <h2 id="a1">1 Überblick und Sportarten</h2>
@@ -239,7 +240,7 @@ body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;max-width:900px;m
       <tr><td><b>Defaults</b></td><td>Enthält die Geschwindigkeitsgrenzen und die Pausewerte der gewählten Sportart.</td></tr>
       <tr><td><b>Seiten</b></td><td>Schaltet feste Sportseiten und eigene Seiten ein oder aus.</td></tr>
       <tr><td><b>IQ Felder</b></td><td>Wählt aus, welche zusätzlichen Kennzahlen als Garmin Connect IQ Felder in der Aktivität gespeichert werden.</td></tr>
-      <tr><td><b>System</b></td><td>Sprache, Satelliten, Connect Felder, Marker und Akku Diagramm.</td></tr>
+      <tr><td><b>System</b></td><td>Sprache, Satelliten, Connect Felder, Marker, Akku Diagramm und Debug-Protokoll (Abschnitt 13).</td></tr>
     </table>
     <h3>Satelliten</h3>
     <p>Unter <b>System</b> &gt; <b>Satelliten</b> wählst du, welche Satellitensysteme die Uhr für die GPS Spur nutzt. Mehr Systeme verbessern die Genauigkeit, vor allem in Ufernähe, kosten aber mehr Akku.</p>
@@ -382,6 +383,25 @@ body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;max-width:900px;m
       <li>vívoactive 6</li>
     </ul>
     <p>Die Darstellung passt sich der Bildschirmgröße der Uhr an. Die Bilder in dieser Anleitung zeigen eine runde Uhr mit 260 × 260 Bildpunkten.</p>
+    <h2 id="a13">13 Debug-Protokoll</h2>
+    <p>Das Debug-Protokoll hilft bei der Fehlersuche. Die Uhr schreibt dabei während der Aufnahme kurze Zeilen mit Uhrzeit in eine Textdatei. Sie legt diese Datei nicht selbst an: Du erstellst sie einmal am Computer. Ohne die Datei wird nichts geschrieben, die Aufnahme läuft trotzdem normal.</p>
+    <h3>Log-Datei anlegen</h3>
+    <ol>
+      <li>Starte SurfsApp auf der Uhr, ändere eine beliebige Einstellung und beende die App wieder. Dabei speichert die Uhr die Daten der App.</li>
+      <li>Verbinde die Uhr per USB-Kabel mit dem Computer.</li>
+      <li>Finde den Dateinamen der App. Er besteht aus acht Buchstaben und Ziffern und kann auf jeder Uhr anders sein. Es gibt zwei Wege:
+        <ul>
+          <li><b>Über die App-Daten:</b> Öffne <b>GARMIN</b> &gt; <b>APPS</b> &gt; <b>DATA</b> und sortiere nach Änderungsdatum. Die zuletzt geänderte Datei mit der Endung <b>.DAT</b> gehört zu SurfsApp.</li>
+          <li><b>Über die Geräteliste:</b> Kopiere <b>GARMIN</b> &gt; <b>GARMINDEVICE.XML</b> auf den Computer, öffne die Kopie mit einem Texteditor und suche nach <b>SurfsApp</b>. Im selben Eintrag steht der Dateiname mit der Endung <b>.PRG</b>.</li>
+        </ul>
+      </li>
+      <li>Erstelle auf dem Computer eine leere Textdatei mit genau diesem Namen und der Endung <b>.TXT</b>. Beispiel: Zu <b>AB123456.DAT</b> oder <b>AB123456.PRG</b> gehört <b>AB123456.TXT</b>. Blende unter Windows die Dateiendungen ein, damit die Datei nicht versehentlich <b>AB123456.TXT.txt</b> heißt.</li>
+      <li>Kopiere die Datei auf die Uhr in den Ordner <b>GARMIN</b> &gt; <b>APPS</b> &gt; <b>LOGS</b>. Fehlt der Ordner <b>LOGS</b>, lege ihn an.</li>
+      <li>Trenne die Uhr vom Computer und prüfe, ob in den Einstellungen unter <b>System</b> das <b>Debug-Protokoll</b> eingeschaltet ist.</li>
+    </ol>
+    <h3>Log-Datei auslesen</h3>
+    <p>Mache eine Aufnahme, verbinde die Uhr wieder mit dem Computer und öffne die Textdatei im Ordner <b>LOGS</b>. Die Datei fasst nur wenig Text. Ist sie voll, liegen die älteren Zeilen in einer Datei mit demselben Namen und der Endung <b>.BAK</b>. Stürzt eine App ab, hält die Uhr das außerdem in der Datei <b>CIQ_LOG.YML</b> im selben Ordner fest.</p>
+    <p><b>Bleibt die Datei leer?</b> Dann stimmt meist der Name nicht. Nach einer Neuinstallation der App kann er sich ändern. Prüfe ihn wie in Schritt 3.</p>
     <p class="foot">SurfsApp ist kostenlos. <a href="../">Zur SurfsApp Startseite</a></p>
     <script>
       fetch("https://garmin-abruf.andigreen.workers.dev/api/manual/view", {
