@@ -24,7 +24,7 @@
 <body><div class="language-switch"><a class="active" href="index.html" onclick="localStorage.setItem(&quot;surfsapp-language&quot;,&quot;de&quot;)">DE</a> | <a href="index.en.html" onclick="localStorage.setItem(&quot;surfsapp-language&quot;,&quot;en&quot;)">EN</a></div><script>try{if(localStorage.getItem("surfsapp-language")==="en"||(!localStorage.getItem("surfsapp-language")&&(navigator.language||"").toLowerCase().startsWith("en")))location.replace("index.en.html"+location.hash)}catch(e){}</script>
   <h1>Surfen mit SurfsApp</h1>
   <p class="sub">Bedienungsanleitung für Surf Sessions auf der Garmin Uhr</p>
-  <p class="sub">Anleitungsrevision V12 · Stand: 24.12.2026 · ab Uhr Version 0.27</p>
+  <p class="sub">Anleitungsrevision V13 · Stand: 24.12.2026 · ab Uhr Version 0.27</p>
 <section class="support-note" aria-label="SurfsApp Weiterentwicklung">
   <strong>SurfsApp gemeinsam weiterentwickeln</strong>
   <p>Du möchtest die Weiterentwicklung unterstützen oder wünschst dir eine bestimmte Funktion? Bereinigte FIT Dateien aus echten Sessions helfen mir, sportartspezifische Funktionen zu verbessern und neue Features zu entwickeln, zum Beispiel die Erkennung spezieller Manöver. Entferne persönliche Informationen vorab mit dem <a href="https://andisgreened.github.io/Fit-Privacy-Cleaner/?lang=de">FIT Privacy Cleaner</a>. Die Möglichkeit, mir die bereinigte FIT Datei direkt zu übermitteln, wird im FIT Privacy Cleaner ergänzt.</p>
@@ -53,8 +53,8 @@
   </ol>
   <p>SurfsApp zeichnet Zeit, GPS Strecke, Geschwindigkeit und Herzfrequenz auf. Zusätzlich werden die Zeiten für Sitzen, Paddeln und Ritt getrennt erfasst.</p>
   <div class="grid">
-    <figure><img src="img/surf-sportwahl.svg" alt="Auswahl der Sportart Surfen"><figcaption><b>Sportauswahl</b><br>Surfen als eigene Sportart auswählen.</figcaption></figure>
-    <figure><img src="img/surf-menue.svg" alt="Surf Menü"><figcaption><b>Surf Menü</b><br>Modus, Defaults, Seiten und IQ Felder.</figcaption></figure>
+    <figure><img src="img/uhr-surf-sportwahl.png" alt="Auswahl der Sportart Surfen"><figcaption><b>Sportauswahl</b><br>Surfen als eigene Sportart auswählen.</figcaption></figure>
+    <figure><img src="img/uhr-surf-menue.png" alt="Surf Menü"><figcaption><b>Surf Menü</b><br>Modus, Defaults, Seiten und IQ Felder.</figcaption></figure>
   </div>
 
   <h2 id="zeiten">2 Wie SurfsApp die Session einteilt</h2>
@@ -92,7 +92,7 @@
   </table>
   <h3 id="aufstehen">Aufstehen: dein Fortschritt als Quote</h3>
   <p>Gerade am Anfang entscheidet das Aufstehen. SurfsApp zählt deine Versuche auf erwischten Wellen: Bleibst du nach dem Abdrücken ein paar Sekunden in Fahrt, steht der Versuch. Ist die Fahrt gleich wieder vorbei, zählt er als Wipeout. Wellen, die du nicht erwischst, verschlechtern deine Quote nicht.</p>
-  <p>So siehst du von Session zu Session, wie du besser wirst. Brauchst du die Anzeige nicht mehr, schalte sie unter <b>Surfen → Seiten → Aufstehen</b> aus.</p>
+  <p>So siehst du von Session zu Session, wie du besser wirst. Brauchst du die Anzeige nicht mehr, schalte sie unter <b>Surfen → Seiten → Aufstehen Beta</b> aus.</p>
   <p class="note">Die Erkennung ist neu und wird mit echten Sessions weiter verbessert. Einzelne Versuche können anders gezählt werden, als du sie erlebt hast.</p>
 
   <h2 id="modus">4 Wellenritt und Detailstufen</h2>
@@ -113,7 +113,7 @@
     <tr><td><b>Defaults</b></td><td>Gleitschwelle</td><td>6,5 km/h</td><td>Ab dieser Geschwindigkeit zählt die Zeit als Rittzeit.</td></tr>
     <tr><td><b>Defaults</b></td><td>Paddelschwelle</td><td>2,5 km/h</td><td>Ab dieser Geschwindigkeit zählt die Zeit als Paddelzeit. Darunter zählt sie als Sitzzeit.</td></tr>
     <tr><td><b>Defaults</b></td><td>Turn Winkel</td><td>30°</td><td>So weit musst du mindestens drehen, damit ein Turn zählt.</td></tr>
-    <tr><td><b>Seiten</b></td><td>Live, Turns, Aufstehen, Wellen, Session</td><td>Alle an</td><td>Schaltet die festen Surf Seiten ein oder aus.</td></tr>
+    <tr><td><b>Seiten</b></td><td>Live, Turns, Aufstehen Beta, Wellen, Session</td><td>Alle an</td><td>Schaltet die festen Surf Seiten ein oder aus.</td></tr>
     <tr><td><b>IQ Felder</b></td><td>Surf Kennzahlen</td><td>Auswahl</td><td>Legt fest, welche zusätzlichen Surf Werte in der Garmin Aktivität gespeichert werden.</td></tr>
   </table>
   <p>Die Startwerte sind ein sinnvoller Ausgangspunkt. Eine niedrigere Gleitschwelle erhöht die gezählte Rittzeit. Eine niedrigere Paddelschwelle ordnet mehr Zeit dem Paddeln statt dem Sitzen zu. Mit einem kleineren Turn Winkel zählen auch kleine Haken, mit einem größeren nur deutliche Turns.</p>
