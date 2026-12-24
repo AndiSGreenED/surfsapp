@@ -13,7 +13,7 @@ body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;max-width:900px;m
   <body><div class="language-switch"><a class="active" href="index.html" onclick="localStorage.setItem(&quot;surfsapp-language&quot;,&quot;de&quot;)">DE</a> | <a href="index.en.html" onclick="localStorage.setItem(&quot;surfsapp-language&quot;,&quot;en&quot;)">EN</a></div><script>try{if(localStorage.getItem("surfsapp-language")==="en"||(!localStorage.getItem("surfsapp-language")&&(navigator.language||"").toLowerCase().startsWith("en")))location.replace("index.en.html"+location.hash)}catch(e){}</script>
     <h1>SurfsApp</h1>
     <p class="sub">Bedienungsanleitung · Garmin Connect IQ · Windsurfen, Wingen und Surfen</p>
-    <p class="sub">Anleitungsrevision V22 · Stand: 24. Dezember 2026</p>
+    <p class="sub">Anleitungsrevision V23 · Stand: 24. Dezember 2026</p>
 <section class="support-note" aria-label="SurfsApp Weiterentwicklung">
   <strong>SurfsApp gemeinsam weiterentwickeln</strong>
   <p>Du möchtest die Weiterentwicklung unterstützen oder wünschst dir eine bestimmte Funktion? Bereinigte FIT Dateien aus echten Sessions helfen mir, sportartspezifische Funktionen zu verbessern und neue Features zu entwickeln, zum Beispiel die Erkennung spezieller Manöver. Entferne persönliche Informationen vorab mit dem <a href="https://andisgreened.github.io/Fit-Privacy-Cleaner/?lang=de">FIT Privacy Cleaner</a>. Die Möglichkeit, mir die bereinigte FIT Datei direkt zu übermitteln, wird im FIT Privacy Cleaner ergänzt.</p>
@@ -90,7 +90,7 @@ body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;max-width:900px;m
     <p>Mit HOCH und RUNTER wählst du Windsurfen, Wingen oder Surfen. Welche Sportarten sichtbar sind, legst du unter „Sportarten“ fest. Steht eine gespeicherte Auswertung bereit, erscheint zusätzlich „Letzte Session“. Auf der vívoactive 4 folgt außerdem „Einstellungen“. Mit nur zwei Einträgen stehen darunter die Versionsnummer und gegebenenfalls eine Meldung.</p>
     <ol>
       <li>Sportart wählen und START drücken. Die Vorschau öffnet sich. Es wird noch nichts aufgezeichnet.</li>
-      <li>In der Vorschau lassen sich alle Seiten ansehen. Nach dem Kompass folgt hier die Seite „Summe“ mit den Summen aller gespeicherten Sessions dieser Sportart.</li>
+      <li>In der Vorschau lassen sich alle Seiten ansehen. Als letzte folgt hier die Seite „Summe“ mit den Summen aller gespeicherten Sessions dieser Sportart.</li>
       <li>START drücken, um die Aufnahme zu beginnen. BACK führt zurück zur Sportwahl.</li>
     </ol>
     <p>Prüfe vor dem Start die Einstellungen im Menü <b>Modus</b>. Einige davon legen fest, welche Felder die Aktivität bekommt, und gelten deshalb erst ab der nächsten Session (Abschnitt 7).</p>
@@ -132,7 +132,7 @@ body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;max-width:900px;m
     <p>Mit HOCH und RUNTER blätterst du durch die verfügbaren Seiten. Die Punkte am rechten Rand zeigen die aktuelle Position. Eigene Seiten haben einen blauen Punkt. Welche Seiten erscheinen, hängt von der Sportart und den eingeschalteten Modi ab.</p>
     <table>
       <tr><th>Sportart</th><th>Seiten und Inhalt</th></tr>
-      <tr><td><b>Alle Sportarten</b></td><td>Hauptseite mit Zeit, Tempo, Herzfrequenz und Strecke, danach Maxima und Kompass. Die Summe aller gespeicherten Sessions erscheint in der Vorschau.</td></tr>
+      <tr><td><b>Alle Sportarten</b></td><td>Hauptseite mit Zeit, Tempo, Herzfrequenz und Strecke, danach Maxima. Die Summe aller gespeicherten Sessions erscheint in der Vorschau.</td></tr>
       <tr><td><b>Windsurfen</b></td><td>Wellen und Wellenritte, Rittdetails bei Wellenritt Visu, Loop Seite und Loop Liste, Jump Liste. Seiten erscheinen, sobald Daten vorhanden sind.</td></tr>
       <tr><td><b>Wingen</b></td><td>Downwind Seite und Jump Liste. Mit aktivierter Lernphase und Downwind kannst du einen Downwind Abschnitt manuell mit BACK markieren. Die Seite selbst zählt Downwinds nicht automatisch und kann deshalb Platzhalter enthalten. Details stehen in der <a href="../wingen/">Wingen Anleitung</a>.</td></tr>
       <tr><td><b>Surfen</b></td><td>SURF LIVE, WELLEN, TURNS und SURF SESSION. Die Surf Seiten werden in der <a href="../surfen/">Surf Anleitung</a> einzeln erklärt. Die TURNS Seite zeigt derzeit noch keine eigenständigen Turn oder Slide Messwerte.</td></tr>
@@ -161,10 +161,6 @@ body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;max-width:900px;m
       <figure>
         <img src="img/Live_08.png" alt="Loop Seite">
         <figcaption><b>Loops</b><br>Letzter Loop und verfügbare Detailwerte.</figcaption>
-      </figure>
-      <figure>
-        <img src="img/Live_09.png" alt="Kompass">
-        <figcaption><b>Kompass</b><br>Blickrichtung und, sofern vorhanden, die Windrichtung.</figcaption>
       </figure>
       <figure>
         <img src="img/Live_10.png" alt="Summe">
@@ -279,6 +275,7 @@ body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;max-width:900px;m
       <tr><td>Windsurfen: Wellenritt</td><td>Wellenritte, Turns und Kennzahlen zählen.</td><td>Zusätzlich Brettkurs und Slide Details für die spätere Analyse.</td><td>Keine Wellenritt Anzeige auf der Uhr. Die Web App kann Ritte weiterhin aus der GPS Spur ableiten.</td></tr>
       <tr><td>Windsurfen: Jump</td><td>Jumps zählen, Höhe und Flugzeit anzeigen.</td><td>Zusätzliche Bewegungsdaten für die detaillierte Sprunganalyse.</td><td>Keine Jump Erkennung.</td></tr>
       <tr><td>Windsurfen: Loop</td><td>Loops zählen und nach Möglichkeit nach Art unterscheiden.</td><td>Zusätzliche Messdaten für die räumliche Loop Analyse.</td><td>Keine Loop Erkennung.</td></tr>
+      <tr><td>Windsurfen: Halse/Wende</td><td>– (Halsen und Wenden werden immer gezählt)</td><td>Bewegungsdaten zu jeder gezählten Halse und Wende für die 3D Ansicht.</td><td>Halsen und Wenden werden nur gezählt.</td></tr>
       <tr><td>Wingen: Jump</td><td>Jumps zählen und Kennzahlen speichern.</td><td>Zusätzliche Messdaten für die spätere Sprunganalyse.</td><td>Keine Jump Erkennung.</td></tr>
       <tr><td>Surfen: Wellenritt</td><td>Wellenritte anhand von Tempo und Bewegung erfassen.</td><td>Zusätzliche Bewegungsdaten aufzeichnen. Die eigenständige TURNS Seite zeigt derzeit trotzdem noch keine Turn oder Slide Werte.</td><td>Keine Wellenritt Zählung auf der Uhr.</td></tr>
     </table>
@@ -302,7 +299,9 @@ body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;max-width:900px;m
     <p><b>Jump ab</b> legt die Mindesthöhe fest, ab der ein Sprung zählt. Der Startwert beträgt 0,3 m. Kleine Hüpfer kannst du damit aus der Zählung heraushalten. Die Höhe ist eine Berechnung aus den Bewegungsdaten und keine direkte Höhenmessung.</p>
     <h3>Loops</h3>
     <p>Loops werden getrennt von normalen Jumps erfasst. Die Uhr unterscheidet Frontloop, Backloop und Double Forward. Wenn eine Zuordnung nicht sicher ist, erscheint die allgemeine Bezeichnung Loop.</p>
-    <p><b>Loop Connect</b> zählt die Loops und speichert die wichtigsten Kennzahlen. <b>Loop Visu</b> ergänzt Messdaten für die räumliche Analyse in der Web App. Mit <b>Adv. (25Hz)</b> im Menü Modus können bei Loop Visu zusätzliche Bewegungsdetails für anspruchsvollere Loop Formen erfasst werden.</p>
+    <p><b>Loop Connect</b> zählt die Loops und speichert die wichtigsten Kennzahlen. <b>Loop Visu</b> ergänzt Messdaten für die räumliche Analyse in der Web App.</p>
+    <h3>Halsen und Wenden</h3>
+    <p>Halsen und Wenden zählt die Uhr immer. Stellst du unter <b>Windsurfen → Modus → Halse/Wende</b> auf <b>Visu</b>, speichert sie zu jedem gezählten Manöver zusätzlich deine Bewegung. In der Web App siehst du es dann im Kapitel „Halsen / Wenden“ als 3D Ansicht. Der Startwert ist <b>Aus</b>, eine Änderung gilt ab der nächsten Session.</p>
     <h3>So sieht es in der Web App aus</h3>
     <p>Mit Visu Aufnahmen zeigt die Web App Jumps, Loops und Turns als bewegte 3D Ansicht. Tippe auf ein Video, um es abzuspielen. Jump und Loop stammen aus einer echten Aufnahme, der Turn ist ein modelliertes Beispiel. Die Haltung der Fahrerin ist angenommen, nicht gemessen. Weitere Ansichten findest du in der <a href="../lite/#ansichten-3d">SurfsApp Lite</a>.</p>
     <div class="web-3d-gallery">
@@ -370,6 +369,7 @@ body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;max-width:900px;m
     <p>* <b>Forerunner 255 und 255S (ohne Music):</b> Diese beiden Uhren haben weniger Speicher für Apps. Voraussichtlich gilt dort:</p>
     <ul>
       <li><b>TurnVisu</b> steht nicht zur Verfügung. Wählst du sie trotzdem, meldet die Uhr beim Start, dass die Session ohne Turn-Aufzeichnung läuft. Alles andere wird normal aufgezeichnet.</li>
+      <li><b>Halse/Wende Visu</b> steht nicht zur Verfügung. Halsen und Wenden werden trotzdem gezählt.</li>
       <li>Mit <b>Visu</b> für Slides oder Loops speichert die Uhr lange Sessions nach etwa einer Stunde automatisch und setzt die Aufnahme als neuen Teil fort. Dabei geht nichts verloren.</li>
     </ul>
     <p>Die Music-Varianten 255 Music und 255S Music haben genug Speicher und sind nicht eingeschränkt.</p>
@@ -387,7 +387,7 @@ body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;max-width:900px;m
     <table>
       <tr><th>Sportart</th><th>Das geht</th><th>Das geht nicht</th></tr>
       <tr><td><b>Alle Sportarten</b></td><td>GPS Spur, Tempo, Strecke, Puls, Bestwerte, Marker, eigene Seiten.</td><td>–</td></tr>
-      <tr><td><b>Windsurfen</b></td><td>Gleiten, Halsen, Wenden, Wellenritte und Turns zählen. Jumps mit Höhe und Flugzeit.</td><td>Loops zählen und benennen, Slides, SlideVisu, TurnVisu. Ein Loop kann als Jump gezählt werden.</td></tr>
+      <tr><td><b>Windsurfen</b></td><td>Gleiten, Halsen, Wenden, Wellenritte und Turns zählen. Jumps mit Höhe und Flugzeit.</td><td>Loops zählen und benennen, Slides, SlideVisu, TurnVisu, Halse/Wende Visu. Ein Loop kann als Jump gezählt werden.</td></tr>
       <tr><td><b>Wingen</b></td><td>Fahrzustände, Manöver und Jumps.</td><td>Die Drehdaten der Lernphase.</td></tr>
       <tr><td><b>Surfen</b></td><td>Wellen, Rittzeit, Paddelzeit und Sitzzeit.</td><td>Turns, Snaps, Carves und Aufstehen. Der Trim ist ohne Turns nicht aussagekräftig.</td></tr>
     </table>

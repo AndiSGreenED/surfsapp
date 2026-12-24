@@ -12,7 +12,7 @@
   <body><div class="language-switch" style="position:fixed;top:10px;right:14px;z-index:20;padding:7px 12px;background:#fff;border:1px solid #cbd5e1;border-radius:20px;font:600 14px system-ui;box-shadow:0 2px 8px #0002"><a href="index.html" onclick="localStorage.setItem(&quot;surfsapp-language&quot;,&quot;de&quot;)" style="text-decoration:none">DE</a> <span aria-hidden="true">|</span> <a href="index.en.html" onclick="localStorage.setItem(&quot;surfsapp-language&quot;,&quot;en&quot;)" style="font-weight:800;text-decoration:none">EN</a></div><script>try{localStorage.setItem("surfsapp-language","en")}catch(e){}</script>
     <h1>SurfsApp</h1>
     <p class="sub">User guide · Garmin Connect IQ · Windsurfing, Wing Foiling and Surfing</p>
-    <p class="sub">Guide revision V22 · Updated: 24 December 2026</p>
+    <p class="sub">Guide revision V23 · Updated: 24 December 2026</p>
 <section class="support-note" aria-label="SurfsApp development">
   <strong>Help develop SurfsApp</strong>
   <p>Would you like to support development or request a particular feature? Sanitized FIT files from real sessions help improve sport specific functions and develop new features, such as detecting specific manoeuvres. Remove personal information first using the <a href="https://andisgreened.github.io/Fit-Privacy-Cleaner/index.en.html">FIT Privacy Cleaner</a>. The option to send me the sanitized FIT file directly will be added to the FIT Privacy Cleaner.</p>
@@ -89,7 +89,7 @@
     <p>Use UP and DOWN to select Windsurfing, Wing Foiling or Surfing. Choose which sports are shown under “Sports”. When a saved analysis is available, “Last session” is also displayed. On the vívoactive 4, “Settings” is shown as well. If only two entries are available, the version number and any messages appear below them.</p>
     <ol>
       <li>Select a sport and press START. The preview opens. Nothing is recorded yet.</li>
-      <li>You can browse all pages in the preview. After the compass, the “Totals” page shows the totals for all saved sessions in that sport.</li>
+      <li>You can browse all pages in the preview. The last page, “Totals”, shows the totals for all saved sessions in that sport.</li>
       <li>Press START to begin recording. BACK returns to sport selection.</li>
     </ol>
     <p>Check the settings under <b>Mode</b>. Some settings determine which fields are included in the activity and therefore only take effect from the next session onwards (Section 7).</p>
@@ -131,7 +131,7 @@
     <p>Use UP and DOWN to browse the available pages. The dots on the right show your current position. Custom pages have a blue dot. Which pages appear depends on the sport and the enabled modes.</p>
     <table>
       <tr><th>Sport</th><th>Pages and content</th></tr>
-      <tr><td><b>All sports</b></td><td>Main page with time, speed, heart rate and distance, followed by Maxima and Compass. The totals for all saved sessions appear in the preview.</td></tr>
+      <tr><td><b>All sports</b></td><td>Main page with time, speed, heart rate and distance, followed by Maxima. The totals for all saved sessions appear in the preview.</td></tr>
       <tr><td><b>Windsurfing</b></td><td>Waves and wave rides, ride details with Wave Ride Visu, the Loop page and list, and the Jump list. These pages appear when data is available.</td></tr>
       <tr><td><b>Wing foiling</b></td><td>Downwind page and Jump list. With Learning mode and Downwind enabled, you can manually mark a downwind section with BACK. The page itself does not count downwind runs automatically and may therefore show placeholders. See the <a href="../wingen/index.en.html">Wing foiling guide</a>.</td></tr>
       <tr><td><b>Surfing</b></td><td>SURF LIVE, WAVES, TURNS and SURF SESSION. The surfing pages are explained individually in the <a href="../surfen/index.en.html">Surfing guide</a> The TURNS page does not yet show separate turn or slide metrics.</td></tr>
@@ -160,10 +160,6 @@
       <figure>
         <img src="img/Live_08.png" alt="Loop page">
         <figcaption><b>Loops</b><br>Most recent loop and available detailed metrics.</figcaption>
-      </figure>
-      <figure>
-        <img src="img/Live_09.png" alt="Compass">
-        <figcaption><b>Compass</b><br>Heading and, when available, wind direction.</figcaption>
       </figure>
       <figure>
         <img src="img/Live_10.png" alt="Totals">
@@ -278,6 +274,7 @@
       <tr><td>Windsurfing: Wave ride</td><td>Counts wave rides, turns and metrics.</td><td>Also records board direction and slide details for later analysis.</td><td>No wave ride display on the watch. The web app can still derive rides from the GPS track.</td></tr>
       <tr><td>Windsurfing: Jump</td><td>Counts jumps and displays height and airtime.</td><td>Additional motion data for detailed jump analysis.</td><td>No jump detection.</td></tr>
       <tr><td>Windsurfing: Loop</td><td>Counts loops and distinguishes their type where possible.</td><td>Additional measurement data for spatial loop analysis.</td><td>No loop detection.</td></tr>
+      <tr><td>Windsurfing: Jibe/tack</td><td>– (jibes and tacks are always counted)</td><td>Motion data for every counted jibe and tack for the 3D view.</td><td>Jibes and tacks are only counted.</td></tr>
       <tr><td>Wing foiling: Jump</td><td>Counts jumps and saves metrics.</td><td>Additional measurement data for later jump analysis.</td><td>No jump detection.</td></tr>
       <tr><td>Surfing: Wave ride</td><td>Detects wave rides based on speed and movement.</td><td>Records additional motion data. The separate TURNS page still does not currently display turn or slide metrics.</td><td>No wave ride counting on the watch.</td></tr>
     </table>
@@ -301,7 +298,9 @@
     <p><b>Jump threshold</b> sets the minimum height for a jump to be counted. The default is 0.3 m. This allows you to filter out small hops. Height is calculated from motion data and is not a direct altitude measurement.</p>
     <h3>Loops</h3>
     <p>Loops are recorded separately from regular jumps. The watch distinguishes front loops, back loops and double forwards. If the classification is uncertain, the generic label Loop is used.</p>
-    <p><b>Loop Connect</b> counts loops and saves the key metrics. <b>Loop Visu</b> adds measurement data for spatial analysis in the web app. With <b>Adv. (25Hz)</b> in the Mode menu, additional motion details for more advanced loop types can be recorded when Loop Visu is enabled.</p>
+    <p><b>Loop Connect</b> counts loops and saves the key metrics. <b>Loop Visu</b> adds measurement data for spatial analysis in the web app.</p>
+    <h3>Jibes and tacks</h3>
+    <p>The watch always counts jibes and tacks. If you set <b>Windsurfing → Mode → Jibe/tack</b> to <b>Visu</b>, it also stores your movement for every counted maneuver. The web app then shows it as a 3D view in its chapter on jibes and tacks. The default is <b>Off</b>; a change applies from the next session.</p>
     <h3>How it looks in the web app</h3>
     <p>With Visu recordings the web app shows jumps, loops and turns as a moving 3D view. Tap a video to play it. Jump and loop come from a real recording, the turn is a modelled example. The posture of the rider is assumed, not measured. More views are available in <a href="../lite/index.en.html#ansichten-3d">SurfsApp Lite</a>.</p>
     <div class="web-3d-gallery">
@@ -369,6 +368,7 @@
     <p>* <b>Forerunner 255 and 255S (non-Music):</b> These two watches have less memory for apps. Expect the following:</p>
     <ul>
       <li><b>TurnVisu</b> is not available. If you select it anyway, the watch tells you at the start that the session runs without turn recording. Everything else is recorded as usual.</li>
+      <li><b>Jibe/tack Visu</b> is not available. Jibes and tacks are still counted.</li>
       <li>With <b>Visu</b> for slides or loops, the watch automatically saves long sessions after about one hour and continues the recording as a new part. No data is lost.</li>
     </ul>
     <p>The 255 Music and 255S Music have enough memory and are not restricted.</p>
@@ -386,7 +386,7 @@
     <table>
       <tr><th>Sport</th><th>Available</th><th>Not available</th></tr>
       <tr><td><b>All sports</b></td><td>GPS track, speed, distance, heart rate, best values, markers, custom pages.</td><td>–</td></tr>
-      <tr><td><b>Windsurfing</b></td><td>Planing, jibes, tacks, counting wave rides and turns. Jumps with height and airtime.</td><td>Counting and naming loops, slides, SlideVisu, TurnVisu. A loop may be counted as a jump.</td></tr>
+      <tr><td><b>Windsurfing</b></td><td>Planing, jibes, tacks, counting wave rides and turns. Jumps with height and airtime.</td><td>Counting and naming loops, slides, SlideVisu, TurnVisu, Jibe/tack Visu. A loop may be counted as a jump.</td></tr>
       <tr><td><b>Wing foiling</b></td><td>Riding states, maneuvers and jumps.</td><td>The rotation data of the learning phase.</td></tr>
       <tr><td><b>Surfing</b></td><td>Waves, ride time, paddling time and sitting time.</td><td>Turns, snaps, carves and take-off. Without turns, the trim value is not meaningful.</td></tr>
     </table>
