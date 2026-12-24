@@ -12,7 +12,7 @@
   <body><div class="language-switch" style="position:fixed;top:10px;right:14px;z-index:20;padding:7px 12px;background:#fff;border:1px solid #cbd5e1;border-radius:20px;font:600 14px system-ui;box-shadow:0 2px 8px #0002"><a href="index.html" onclick="localStorage.setItem(&quot;surfsapp-language&quot;,&quot;de&quot;)" style="text-decoration:none">DE</a> <span aria-hidden="true">|</span> <a href="index.en.html" onclick="localStorage.setItem(&quot;surfsapp-language&quot;,&quot;en&quot;)" style="font-weight:800;text-decoration:none">EN</a></div><script>try{localStorage.setItem("surfsapp-language","en")}catch(e){}</script>
     <h1>SurfsApp</h1>
     <p class="sub">User guide · Garmin Connect IQ · Windsurfing, Wing Foiling and Surfing</p>
-    <p class="sub">Guide revision V21 · Updated: 24 December 2026</p>
+    <p class="sub">Guide revision V22 · Updated: 24 December 2026</p>
 <section class="support-note" aria-label="SurfsApp development">
   <strong>Help develop SurfsApp</strong>
   <p>Would you like to support development or request a particular feature? Sanitized FIT files from real sessions help improve sport specific functions and develop new features, such as detecting specific manoeuvres. Remove personal information first using the <a href="https://andisgreened.github.io/Fit-Privacy-Cleaner/index.en.html">FIT Privacy Cleaner</a>. The option to send me the sanitized FIT file directly will be added to the FIT Privacy Cleaner.</p>
@@ -359,7 +359,7 @@
       <li>fēnix 9, 9 Pro, 9 Pro Solar</li>
       <li>fēnix E</li>
       <li>epix (Gen 2), epix Pro (Gen 2) 42, 47 and 51 mm</li>
-      <li>Forerunner 165, 165 Music</li>
+      <li>Forerunner 165, 165 Music**</li>
       <li>Forerunner 255, 255S, 255 Music, 255S Music*</li>
       <li>Forerunner 265, 265S</li>
       <li>Forerunner 570 (42 mm, 47 mm)</li>
@@ -378,9 +378,19 @@
       <li>Venu 3, Venu 3S</li>
       <li>Venu 4 (41 mm, 45 mm)</li>
       <li>vívoactive 4, 4S</li>
-      <li>vívoactive 5</li>
+      <li>vívoactive 5**</li>
       <li>vívoactive 6</li>
     </ul>
+    <h3 id="ohne-gyroskop">Watches without a gyroscope</h3>
+    <p>** <b>Forerunner 165, Forerunner 165 Music and vívoactive 5:</b> Garmin has not built a gyroscope into these three watches, so they have no sensor for rotation. SurfsApp still records your whole session. Everything that depends on rotation is missing, though:</p>
+    <table>
+      <tr><th>Sport</th><th>Available</th><th>Not available</th></tr>
+      <tr><td><b>All sports</b></td><td>GPS track, speed, distance, heart rate, best values, markers, custom pages.</td><td>–</td></tr>
+      <tr><td><b>Windsurfing</b></td><td>Planing, jibes, tacks, counting wave rides and turns. Jumps with height and airtime.</td><td>Counting and naming loops, slides, SlideVisu, TurnVisu. A loop may be counted as a jump.</td></tr>
+      <tr><td><b>Wing foiling</b></td><td>Riding states, maneuvers and jumps.</td><td>The rotation data of the learning phase.</td></tr>
+      <tr><td><b>Surfing</b></td><td>Waves, ride time, paddling time and sitting time.</td><td>Turns, snaps, carves and take-off. Without turns, the trim value is not meaningful.</td></tr>
+    </table>
+    <p>If you select TurnVisu anyway, the watch tells you at the start that the session runs without turn recording. On these watches it is best to set Loop to <b>Off</b> and Wave ride to <b>Connect</b>. All other watches in this list have a gyroscope.</p>
     <p>The display adapts to the watch screen size. The images in this guide show a round watch with a 260 × 260 pixel display.</p>
     <h2 id="a13">13 Debug log</h2>
     <p>The debug log helps with troubleshooting. During recording, the watch writes short, time-stamped lines to a text file. It does not create this file itself: you create it once on your computer. Without the file nothing is written, but recording still works normally.</p>

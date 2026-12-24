@@ -13,7 +13,7 @@ body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;max-width:900px;m
   <body><div class="language-switch"><a class="active" href="index.html" onclick="localStorage.setItem(&quot;surfsapp-language&quot;,&quot;de&quot;)">DE</a> | <a href="index.en.html" onclick="localStorage.setItem(&quot;surfsapp-language&quot;,&quot;en&quot;)">EN</a></div><script>try{if(localStorage.getItem("surfsapp-language")==="en"||(!localStorage.getItem("surfsapp-language")&&(navigator.language||"").toLowerCase().startsWith("en")))location.replace("index.en.html"+location.hash)}catch(e){}</script>
     <h1>SurfsApp</h1>
     <p class="sub">Bedienungsanleitung · Garmin Connect IQ · Windsurfen, Wingen und Surfen</p>
-    <p class="sub">Anleitungsrevision V21 · Stand: 24. Dezember 2026</p>
+    <p class="sub">Anleitungsrevision V22 · Stand: 24. Dezember 2026</p>
 <section class="support-note" aria-label="SurfsApp Weiterentwicklung">
   <strong>SurfsApp gemeinsam weiterentwickeln</strong>
   <p>Du möchtest die Weiterentwicklung unterstützen oder wünschst dir eine bestimmte Funktion? Bereinigte FIT Dateien aus echten Sessions helfen mir, sportartspezifische Funktionen zu verbessern und neue Features zu entwickeln, zum Beispiel die Erkennung spezieller Manöver. Entferne persönliche Informationen vorab mit dem <a href="https://andisgreened.github.io/Fit-Privacy-Cleaner/?lang=de">FIT Privacy Cleaner</a>. Die Möglichkeit, mir die bereinigte FIT Datei direkt zu übermitteln, wird im FIT Privacy Cleaner ergänzt.</p>
@@ -360,7 +360,7 @@ body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;max-width:900px;m
       <li>fēnix 9, 9 Pro, 9 Pro Solar</li>
       <li>fēnix E</li>
       <li>epix (Gen 2), epix Pro (Gen 2) 42, 47, 51 mm</li>
-      <li>Forerunner 165, 165 Music</li>
+      <li>Forerunner 165, 165 Music**</li>
       <li>Forerunner 255, 255S, 255 Music, 255S Music*</li>
       <li>Forerunner 265, 265S</li>
       <li>Forerunner 570 (42 mm, 47 mm)</li>
@@ -379,9 +379,19 @@ body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;max-width:900px;m
       <li>Venu 3, Venu 3S</li>
       <li>Venu 4 (41 mm, 45 mm)</li>
       <li>vívoactive 4, 4S</li>
-      <li>vívoactive 5</li>
+      <li>vívoactive 5**</li>
       <li>vívoactive 6</li>
     </ul>
+    <h3 id="ohne-gyroskop">Uhren ohne Gyroskop</h3>
+    <p>** <b>Forerunner 165, Forerunner 165 Music und vívoactive 5:</b> Garmin hat in diese drei Uhren kein Gyroskop eingebaut, also keinen Sensor für Drehungen. SurfsApp zeichnet deine Session dort vollständig auf. Alles, was eine Drehung braucht, fehlt aber:</p>
+    <table>
+      <tr><th>Sportart</th><th>Das geht</th><th>Das geht nicht</th></tr>
+      <tr><td><b>Alle Sportarten</b></td><td>GPS Spur, Tempo, Strecke, Puls, Bestwerte, Marker, eigene Seiten.</td><td>–</td></tr>
+      <tr><td><b>Windsurfen</b></td><td>Gleiten, Halsen, Wenden, Wellenritte und Turns zählen. Jumps mit Höhe und Flugzeit.</td><td>Loops zählen und benennen, Slides, SlideVisu, TurnVisu. Ein Loop kann als Jump gezählt werden.</td></tr>
+      <tr><td><b>Wingen</b></td><td>Fahrzustände, Manöver und Jumps.</td><td>Die Drehdaten der Lernphase.</td></tr>
+      <tr><td><b>Surfen</b></td><td>Wellen, Rittzeit, Paddelzeit und Sitzzeit.</td><td>Turns, Snaps, Carves und Aufstehen. Der Trim ist ohne Turns nicht aussagekräftig.</td></tr>
+    </table>
+    <p>Wählst du TurnVisu trotzdem, meldet die Uhr beim Start, dass die Session ohne Turn-Aufzeichnung läuft. Stelle auf diesen Uhren Loop am besten auf <b>Aus</b> und Wellenritt auf <b>Connect</b>. Alle anderen Uhren in dieser Liste haben ein Gyroskop.</p>
     <p>Die Darstellung passt sich der Bildschirmgröße der Uhr an. Die Bilder in dieser Anleitung zeigen eine runde Uhr mit 260 × 260 Bildpunkten.</p>
     <h2 id="a13">13 Debug-Protokoll</h2>
     <p>Das Debug-Protokoll hilft bei der Fehlersuche. Die Uhr schreibt dabei während der Aufnahme kurze Zeilen mit Uhrzeit in eine Textdatei. Sie legt diese Datei nicht selbst an: Du erstellst sie einmal am Computer. Ohne die Datei wird nichts geschrieben, die Aufnahme läuft trotzdem normal.</p>
