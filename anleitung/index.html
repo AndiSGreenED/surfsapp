@@ -90,7 +90,7 @@ body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;max-width:900px;m
     <p>Mit HOCH und RUNTER wählst du Windsurfen, Wingen oder Surfen. Welche Sportarten sichtbar sind, legst du unter „Sportarten“ fest. Steht eine gespeicherte Auswertung bereit, erscheint zusätzlich „Letzte Session“. Auf der vívoactive 4 folgt außerdem „Einstellungen“. Mit nur zwei Einträgen stehen darunter die Versionsnummer und gegebenenfalls eine Meldung.</p>
     <ol>
       <li>Sportart wählen und START drücken. Die Vorschau öffnet sich. Es wird noch nichts aufgezeichnet.</li>
-      <li>In der Vorschau lassen sich alle Seiten ansehen. Als letzte folgt hier die Seite „Summe“ mit den Summen aller gespeicherten Sessions dieser Sportart.</li>
+      <li>In der Vorschau lassen sich alle Seiten ansehen. Beim Windsurfen und Wingen folgt als letzte die Seite „Summe“ mit den Summen aller gespeicherten Sessions dieser Sportart. Beim Surfen siehst du die Summen nach dem Speichern.</li>
       <li>START drücken, um die Aufnahme zu beginnen. BACK führt zurück zur Sportwahl.</li>
     </ol>
     <p>Prüfe vor dem Start die Einstellungen im Menü <b>Modus</b>. Einige davon legen fest, welche Felder die Aktivität bekommt, und gelten deshalb erst ab der nächsten Session (Abschnitt 7).</p>
@@ -125,14 +125,14 @@ body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;max-width:900px;m
     <h3>Marker</h3>
     <p>Ist Marker eingeschaltet, setzt du während der Aufnahme mit BACK einen Marker, zum Beispiel nach einem besonders guten Ritt oder Sprung. Die Uhr bestätigt ihn mit zwei kurzen Vibrationen. In der Pause wird kein Marker gesetzt. Die Marker lassen sich später in der Web App auf der Karte und in den Diagrammen wiederfinden.</p>
     <h3>Einstellungen während der Aufnahme</h3>
-    <p>Die Einstellungen lassen sich auch während einer Aufnahme öffnen. Loop, Jump und Wellenritt kannst du dabei meist direkt umschalten, zum Beispiel von SlideVisu auf TurnVisu wechseln oder Loop Visu dazunehmen. Das geht, wenn beim Start bereits Loop, Jump, SlideVisu oder TurnVisu eingeschaltet war. SlideVisu und TurnVisu setzen voraus, dass beim Start SlideVisu oder TurnVisu gewählt war, und Jump lässt sich nur umstellen, wenn Jump beim Start eingeschaltet war. Die genaueren Bewegungsdaten gibt es ab dem Umschalten. Andere Änderungen, etwa an Grenzwerten, gelten erst bei der nächsten Session. Zeigt die Uhr den Hinweis <b>Umschaltung bei neuer Session</b>, bleibt die laufende Aufnahme unverändert. Stelle wichtige Erkennungsmodi und Grenzwerte daher möglichst vor dem Start ein.</p>
+    <p>Die Einstellungen lassen sich auch während einer Aufnahme öffnen. Loop, Jump und Wellenritt kannst du dabei meist direkt umschalten, zum Beispiel von SlideVisu auf TurnVisu wechseln oder Loop Visu dazunehmen. Das geht, wenn beim Start bereits Loop, Jump, SlideVisu oder TurnVisu eingeschaltet war. SlideVisu und TurnVisu setzen voraus, dass beim Start SlideVisu oder TurnVisu gewählt war, und Jump lässt sich nur umstellen, wenn Jump beim Start eingeschaltet war. Die genaueren Bewegungsdaten gibt es ab dem Umschalten. Andere Änderungen, etwa an Grenzwerten, gelten erst bei der nächsten Session. Ausnahme ist das Surfen: Gleitschwelle und Turn Winkel gelten dort sofort. Zeigt die Uhr den Hinweis <b>Umschaltung bei neuer Session</b>, bleibt die laufende Aufnahme unverändert. Stelle wichtige Erkennungsmodi und Grenzwerte daher möglichst vor dem Start ein.</p>
     <h3>Wenn die Uhr die Aufnahme teilt</h3>
     <p>Bei besonders langen Aufnahmen oder begrenztem freiem Speicher kann die Uhr eine Session automatisch in mehrere Aktivitäten aufteilen. Die Uhr zeigt den Wechsel an und setzt die Aufzeichnung anschließend fort. In Garmin Connect erscheinen die Teile als getrennte Aktivitäten. Prüfe nach dem Synchronisieren, ob alle Teile übertragen wurden.</p>
     <h2 id="a5">5 Seiten während der Aufnahme</h2>
     <p>Mit HOCH und RUNTER blätterst du durch die verfügbaren Seiten. Die Punkte am rechten Rand zeigen die aktuelle Position. Eigene Seiten haben einen blauen Punkt. Welche Seiten erscheinen, hängt von der Sportart und den eingeschalteten Modi ab.</p>
     <table>
       <tr><th>Sportart</th><th>Seiten und Inhalt</th></tr>
-      <tr><td><b>Alle Sportarten</b></td><td>Hauptseite mit Zeit, Tempo, Herzfrequenz und Strecke, danach Maxima. Die Summe aller gespeicherten Sessions erscheint in der Vorschau.</td></tr>
+      <tr><td><b>Alle Sportarten</b></td><td>Hauptseite mit Zeit, Tempo, Herzfrequenz und Strecke. Beim Windsurfen und Wingen folgen die Maxima, und in der Vorschau erscheint die Summe aller gespeicherten Sessions.</td></tr>
       <tr><td><b>Windsurfen</b></td><td>Wellen und Wellenritte, Rittdetails bei Wellenritt Visu, Loop Seite und Loop Liste, Jump Liste. Seiten erscheinen, sobald Daten vorhanden sind.</td></tr>
       <tr><td><b>Wingen</b></td><td>Jump Liste. Mit aktivierter Lernphase und Downwind kannst du einen Downwind Abschnitt manuell mit BACK markieren. Eine eigene Downwind Seite gibt es auf der Uhr nicht. Details stehen in der <a href="../wingen/">Wingen Anleitung</a>.</td></tr>
       <tr><td><b>Surfen</b></td><td>Live, Turns, Aufstehen Beta, Beste Wellen und Session. Die Surf Seiten werden in der <a href="../surfen/">Surf Anleitung</a> einzeln erklärt.</td></tr>
@@ -160,7 +160,7 @@ body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;max-width:900px;m
       </figure>
       <figure>
         <img src="img/Live_10.png" alt="Summe">
-        <figcaption><b>Summe</b><br>Gesamtwerte aller gespeicherten Sessions dieser Sportart. Nur in der Vorschau.</figcaption>
+        <figcaption><b>Summe</b><br>Gesamtwerte aller gespeicherten Sessions dieser Sportart. In der Vorschau beim Windsurfen und Wingen.</figcaption>
       </figure>
     </div>
     <h3>Listen für Wellenritte, Loops und Jumps</h3>
@@ -267,8 +267,8 @@ body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;max-width:900px;m
       <tr><td>Surfen</td><td>Gleitschwelle</td><td>6,5 km/h</td><td>Ab dieser Geschwindigkeit zählt die Zeit als Rittzeit.</td></tr>
       <tr><td>Surfen</td><td>Paddelschwelle</td><td>2,5 km/h</td><td>Ab dieser Geschwindigkeit zählt die Zeit als Paddelzeit. Darunter zählt sie als Sitzzeit.</td></tr>
     </table>
-    <p>Beim Surfen kommen die Einstellungen <b>Turn Rate</b> und <b>Turn Winkel</b> hinzu. Sie beeinflussen, wie deutlich eine Drehbewegung sein muss, damit sie bei der Wellenerkennung berücksichtigt wird. Die Startwerte sind 25 Grad pro Sekunde und 45 Grad.</p>
-    <p>Aufzeichnungsmodi lassen sich während der Aufnahme meist direkt umschalten (Abschnitt 4). Änderungen an Grenzwerten gelten erst ab der nächsten Session. In diesem Fall zeigt die Uhr beim Verlassen der Einstellungen den Hinweis <b>Umschaltung bei neuer Session</b>. Bereits laufende Aufnahmen behalten ihre ursprüngliche Datenbasis.</p>
+    <p>Beim Surfen kommt die Einstellung <b>Turn Winkel</b> hinzu. So weit musst du mindestens drehen, damit ein Turn zählt. Der Startwert ist 30 Grad.</p>
+    <p>Aufzeichnungsmodi lassen sich während der Aufnahme meist direkt umschalten (Abschnitt 4). Änderungen an Grenzwerten gelten erst ab der nächsten Session, beim Surfen gelten Gleitschwelle und Turn Winkel sofort. Gilt eine Änderung erst später, zeigt die Uhr beim Verlassen der Einstellungen den Hinweis <b>Umschaltung bei neuer Session</b>. Bereits laufende Aufnahmen behalten ihre ursprüngliche Datenbasis.</p>
     <p>Die Einstellungen sind auch während der Aufnahme erreichbar. Änderungen solltest du möglichst vor dem Start vornehmen, damit du während der Session nicht versehentlich einen anderen Aufzeichnungsumfang wählen.</p>
     <h2 id="a8">8 Detailstufen und IQ Felder</h2>
     <p>SurfsApp bietet bei mehreren Erkennungen drei Stufen. Sie bestimmen, wie viel die Uhr während der Session erfasst und wie tief du die Daten anschließend auswerten können.</p>
@@ -300,7 +300,7 @@ body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;max-width:900px;m
     <table>
       <tr><th>Modus</th><th>Aufgezeichnete Daten</th><th>Wirkung in der Auswertung</th></tr>
       <tr><td><b>Connect</b></td><td>GPS Spur und normale Sekundenwerte. Die Uhr zählt Wellenritte und Turns.</td><td>Ritte, Turns und Kennzahlen. Keine hochauflösenden Turn Fenster und keine räumliche IMU Wiedergabe.</td></tr>
-      <tr><td><b>SlideVisu</b></td><td>GPS Spur und fünf kalibrierte Brettkurswerte pro Sekunde. Die Werte sind in 2 Grad Schritten quantisiert.</td><td>Die Web App kann den Brettkurs mit dem GPS Kurs vergleichen und Slides im Cutback auswerten. Es werden keine hochauflösenden IMU Turn Fenster gespeichert.</td></tr>
+      <tr><td><b>SlideVisu</b></td><td>GPS Spur und dazu die Drehung während der Fahrt.</td><td>Die Web App kann den Brettkurs mit dem GPS Kurs vergleichen und Slides im Cutback auswerten. Die genaue Bewegung in jedem Turn speichert erst TurnVisu.</td></tr>
       <tr><td><b>TurnVisu</b></td><td>Alle SlideVisu Daten plus Beschleunigung und Gyroskop in bestätigten Turn Fenstern.</td><td>Synchronisierte räumliche Wellenritt Ansicht mit GPS Spur, Zeitregler und 3D Modell.</td></tr>
       <tr><td><b>Aus</b></td><td>Keine Wellenritt Erkennung oder Detailaufzeichnung auf der Uhr.</td><td>Die Web App kann Ritte weiterhin aus der GPS Spur ableiten. Hochauflösende Turn Details fehlen.</td></tr>
     </table>
@@ -350,9 +350,9 @@ body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;max-width:900px;m
     <p>Die Auswahl für eigene Uhrenseiten richtet sich nach der gewählten Sportart. Damit kannst du die wichtigsten Werte direkt während der Session im Blick behalten.</p>
     <table>
       <tr><th>Sportart</th><th>Beispiele für Datenfelder</th></tr>
-      <tr><td><b>Windsurfen</b></td><td>Tempo, Vmax, Durchschnittstempo, Herzfrequenz, Strecke, Zeit, Gleiten, Halsen, Wenden, Wellenritte, Slides, Jumps und Loops.</td></tr>
-      <tr><td><b>Wingen</b></td><td>Tempo, Vmax, Herzfrequenz, Strecke, Zeit, Fahrzustände, Manöver und Jump Kennzahlen.</td></tr>
-      <tr><td><b>Surfen</b></td><td>Tempo, Vmax, Herzfrequenz, Strecke, Rittzeit, Paddelzeit, Sitzzeit sowie Wellenwerte.</td></tr>
+      <tr><td><b>Windsurfen</b></td><td>Tempo, Vmax, Durchschnittstempo, Herzfrequenz, Strecke, Zeit, Gleiten, Halsen, Wellenritte, Slides und Loops.</td></tr>
+      <tr><td><b>Wingen</b></td><td>Tempo, Vmax, Durchschnittstempo, Herzfrequenz, Strecke, Zeit, Gleiten und Halsen.</td></tr>
+      <tr><td><b>Surfen</b></td><td>Tempo, Vmax, Durchschnittstempo, Herzfrequenz, Strecke und Zeit. Wellen und Turns stehen auf den festen Surf Seiten.</td></tr>
     </table>
     <p>Wähle ein Datenfeld in der Belegung der eigenen Seite aus. Wenn ein Wert für die Sportart nicht verfügbar ist oder in der Session noch nicht berechnet werden kann, zeigt die Uhr zwei Striche statt einer scheinbaren Null.</p>
     <h2 id="a12">12 Unterstützte Uhren</h2>

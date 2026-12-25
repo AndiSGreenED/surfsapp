@@ -89,7 +89,7 @@
     <p>Use UP and DOWN to select Windsurfing, Wing Foiling or Surfing. Choose which sports are shown under “Sports”. When a saved analysis is available, “Last session” is also displayed. On the vívoactive 4, “Settings” is shown as well. If only two entries are available, the version number and any messages appear below them.</p>
     <ol>
       <li>Select a sport and press START. The preview opens. Nothing is recorded yet.</li>
-      <li>You can browse all pages in the preview. The last page, “Totals”, shows the totals for all saved sessions in that sport.</li>
+      <li>You can browse all pages in the preview. For windsurfing and wing foiling, the last page, “Total”, shows the totals for all saved sessions in that sport. For surfing, you see the totals after saving.</li>
       <li>Press START to begin recording. BACK returns to sport selection.</li>
     </ol>
     <p>Check the settings under <b>Mode</b>. Some settings determine which fields are included in the activity and therefore only take effect from the next session onwards (Section 7).</p>
@@ -117,23 +117,23 @@
     </table>
     <p>When saving or discarding, a confirmation prompt appears. Use UP and DOWN to choose <b>Yes</b> or <b>No</b>. <b>No</b> is selected by default. START confirms; BACK returns.</p>
     <h3>Pause</h3>
-    <p>Windsurfing and wing foiling can be paused manually or automatically. With <b>Automatic</b> the watch pauses recording when speed remains below <b>Pause below</b> for longer than the configured time. As soon as <b>Resume speed</b> is reached again, recording resumes. With <b>Manual</b> you control pausing and resuming yourself.</p>
+    <p>Windsurfing and wing foiling can be paused manually or automatically. With <b>Automatic</b> the watch pauses recording when speed remains below <b>Pause below</b> for longer than the configured time. As soon as <b>Riding above</b> is reached again, recording resumes. With <b>Manual</b> you control pausing and resuming yourself.</p>
     <p>For <b>Surfing</b> recording is paused manually only. Waiting time between waves therefore remains part of the session. The surfing guide explains the different thresholds and how surfing time is classified: <a href="../surfen/index.en.html">Surfing guide</a>.</p>
     <h3>Saving detailed recordings</h3>
     <p>When you use a detail level such as Visu for windsurfing or wing foiling, the watch records additional motion data. Saving may therefore take longer than for a standard GPS recording. Allow the save process to finish completely if you want to keep these details. The watch indicates when data is still being processed.</p>
     <h3>Marker</h3>
     <p>When markers are enabled, press BACK during recording to set one, for example after a particularly good ride or jump. The watch confirms it with two short vibrations. Markers cannot be set while paused. They can later be found on the map and in the charts in the web app.</p>
     <h3>Settings during recording</h3>
-    <p>Settings can also be opened during a recording. You can usually switch Loop, Jump and wave ride directly, for example from SlideVisu to TurnVisu or by adding Loop Visu. This works if Loop, Jump, SlideVisu or TurnVisu was already on when recording started. SlideVisu and TurnVisu require SlideVisu or TurnVisu at the start, and Jump can only be changed if Jump was on at the start. The more detailed motion data is available from the moment you switch. Other changes, such as thresholds, only take effect in the next session. If the watch displays <b>Applies to next session</b>, the current recording remains unchanged. Therefore, set important detection modes and thresholds before starting whenever possible.</p>
+    <p>Settings can also be opened during a recording. You can usually switch Loop, Jump and wave ride directly, for example from SlideVisu to TurnVisu or by adding Loop Visu. This works if Loop, Jump, SlideVisu or TurnVisu was already on when recording started. SlideVisu and TurnVisu require SlideVisu or TurnVisu at the start, and Jump can only be changed if Jump was on at the start. The more detailed motion data is available from the moment you switch. Other changes, such as thresholds, only take effect in the next session. Surfing is the exception: Planing threshold and Turn angle apply immediately there. If the watch displays <b>Change applies from next session</b>, the current recording remains unchanged. Therefore, set important detection modes and thresholds before starting whenever possible.</p>
     <h3>When the watch splits a recording</h3>
     <p>For particularly long recordings or when free storage is limited, the watch may automatically split a session into several activities. The watch indicates the change and then continues recording. In Garmin Connect, the parts appear as separate activities. After syncing, check that all parts have been transferred.</p>
     <h2 id="a5">5 Pages during recording</h2>
     <p>Use UP and DOWN to browse the available pages. The dots on the right show your current position. Custom pages have a blue dot. Which pages appear depends on the sport and the enabled modes.</p>
     <table>
       <tr><th>Sport</th><th>Pages and content</th></tr>
-      <tr><td><b>All sports</b></td><td>Main page with time, speed, heart rate and distance, followed by Maxima. The totals for all saved sessions appear in the preview.</td></tr>
+      <tr><td><b>All sports</b></td><td>Main page with time, speed, heart rate and distance. For windsurfing and wing foiling, Maxima follow, and the preview shows the totals for all saved sessions.</td></tr>
       <tr><td><b>Windsurfing</b></td><td>Waves and wave rides, ride details with Wave Ride Visu, the Loop page and list, and the Jump list. These pages appear when data is available.</td></tr>
-      <tr><td><b>Wing foiling</b></td><td>Jump list. With Learning mode and Downwind enabled, you can manually mark a downwind section with BACK. The watch has no separate downwind page. See the <a href="../wingen/index.en.html">Wing foiling guide</a>.</td></tr>
+      <tr><td><b>Wing foiling</b></td><td>Jump list. With Learning and Downwind enabled, you can manually mark a downwind section with BACK. The watch has no separate downwind page. See the <a href="../wingen/index.en.html">Wing foiling guide</a>.</td></tr>
       <tr><td><b>Surfing</b></td><td>Live, Turns, Take-off Beta, Best waves and Session. The surfing pages are explained individually in the <a href="../surfen/index.en.html">Surfing guide</a>.</td></tr>
     </table>
     <div class="grid">
@@ -159,7 +159,7 @@
       </figure>
       <figure>
         <img src="img/Live_10-en.png" alt="Totals">
-        <figcaption><b>Totals</b><br>Totals for all saved sessions in this sport. Preview only.</figcaption>
+        <figcaption><b>Totals</b><br>Totals for all saved sessions in this sport. In the preview for windsurfing and wing foiling.</figcaption>
       </figure>
     </div>
     <h3>Lists for wave rides, loops and jumps</h3>
@@ -183,10 +183,10 @@
     <h3>Setup</h3>
     <p>Open the settings for the sport you want and select <b>Pages</b>. Then open <b>Page 1</b> or <b>Page 2</b>.</p>
     <ul>
-      <li><b>Enabled</b> turns the page on or off.</li>
+      <li><b>Active</b> turns the page on or off.</li>
       <li><b>Layout</b> determines whether one to six values are shown at the same time.</li>
       <li><b>Position</b> sets whether the page appears after the main page, Maxima or Waves for windsurfing and wing foiling. For surfing, the position is fixed.</li>
-      <li><b>Field assignment</b> opens the data field selection for each cell.</li>
+      <li><b>Cells</b> opens the data field selection for each cell.</li>
     </ul>
     <div class="grid">
       <figure>
@@ -195,15 +195,15 @@
       </figure>
       <figure>
         <img src="img/Menue_15-en.png" alt="Configure page">
-        <figcaption><b>Page settings</b><br>Enabled, Layout, Position and Field assignment.</figcaption>
+        <figcaption><b>Page settings</b><br>Enabled, Layout, Position and Cells.</figcaption>
       </figure>
       <figure>
         <img src="img/Menue_16-en.png" alt="Choose layout">
         <figcaption><b>Layout</b><br>One to six cells.</figcaption>
       </figure>
       <figure>
-        <img src="img/Menue_17-en.png" alt="Field assignment">
-        <figcaption><b>Field assignment</b><br>Choose a data display for each cell.</figcaption>
+        <img src="img/Menue_17-en.png" alt="Cells">
+        <figcaption><b>Cells</b><br>Choose a data display for each cell.</figcaption>
       </figure>
       <figure>
         <img src="img/Menue_18-en.png" alt="Select data field">
@@ -259,15 +259,15 @@
     <h3>Important thresholds</h3>
     <table>
       <tr><th>Sport</th><th>Setting</th><th>Default value</th><th>Description</th></tr>
-      <tr><td>Windsurfing and wing foiling</td><td>Resume speed</td><td>5.5 km/h</td><td>The speed at which recording resumes after an automatic pause.</td></tr>
+      <tr><td>Windsurfing and wing foiling</td><td>Riding above</td><td>5.5 km/h</td><td>The speed at which recording resumes after an automatic pause.</td></tr>
       <tr><td>Windsurfing and wing foiling</td><td>Planing threshold</td><td>11 km/h</td><td>From this speed onwards, time is counted as planing.</td></tr>
       <tr><td>Windsurfing and wing foiling</td><td>Pause below</td><td>5 km/h</td><td>With Automatic pause, the speed below which a pause can begin.</td></tr>
       <tr><td>Windsurfing and wing foiling</td><td>Pause after</td><td>15 seconds</td><td>How long speed must remain below the threshold before recording pauses.</td></tr>
       <tr><td>Surfing</td><td>Planing threshold</td><td>6.5 km/h</td><td>From this speed onwards, time is counted as ride time.</td></tr>
       <tr><td>Surfing</td><td>Paddling threshold</td><td>2.5 km/h</td><td>From this speed onwards, time is counted as paddling time. Below it, time is counted as sitting time.</td></tr>
     </table>
-    <p>For surfing, the following settings are also available: <b>Turn rate</b>and<b>Turn angle</b> They determine how pronounced a turning movement must be to be included in wave detection. The defaults are 25 degrees per second and 45 degrees.</p>
-    <p>Recording modes can usually be switched directly during a recording (Section 4). Changes to thresholds only take effect from the next session. In that case, the watch displays the message <b>Applies to next session</b>. Recordings already in progress keep their original data settings.</p>
+    <p>For surfing, there is also the <b>Turn angle</b> setting. This is how far you have to turn at least for a turn to count. The default is 30 degrees.</p>
+    <p>Recording modes can usually be switched directly during a recording (Section 4). Changes to thresholds only take effect from the next session. For surfing, Planing threshold and Turn angle apply immediately. If a change only applies later, the watch displays the message <b>Change applies from next session</b>. Recordings already in progress keep their original data settings.</p>
     <p>Settings can also be accessed during recording. Make changes before starting whenever possible, so you do not accidentally change the recording detail level during a session.</p>
     <h2 id="a8">8 Detail levels and IQ fields</h2>
     <p>For several detection features, SurfsApp offers three levels. They determine how much data the watch records during the session and how deeply you can analyse it afterwards.</p>
@@ -281,12 +281,12 @@
     <h3>Which levels are available for each sport?</h3>
     <table>
       <tr><th>Sport and feature</th><th>Connect</th><th>Visu</th><th>Off</th></tr>
-      <tr><td>Windsurfing: Wave ride</td><td>Counts wave rides, turns and metrics.</td><td>Also records board direction and slide details for later analysis.</td><td>No wave ride display on the watch. The web app can still derive rides from the GPS track.</td></tr>
+      <tr><td>Windsurfing: Wave riding</td><td>Counts wave rides, turns and metrics.</td><td>Also records board direction and slide details for later analysis.</td><td>No wave ride display on the watch. The web app can still derive rides from the GPS track.</td></tr>
       <tr><td>Windsurfing: Jump</td><td>Counts jumps and displays height and airtime.</td><td>Additional motion data for detailed jump analysis.</td><td>No jump detection.</td></tr>
       <tr><td>Windsurfing: Loop</td><td>Counts loops and distinguishes their type where possible.</td><td>Additional measurement data for spatial loop analysis.</td><td>No loop detection.</td></tr>
       <tr><td>Windsurfing: Jibe/tack</td><td>– (jibes and tacks are always counted)</td><td>Motion data for every counted jibe and tack for the 3D view.</td><td>Jibes and tacks are only counted.</td></tr>
       <tr><td>Wing foiling: Jump</td><td>Counts jumps and saves metrics.</td><td>Additional measurement data for later jump analysis.</td><td>No jump detection.</td></tr>
-      <tr><td>Surfing: Wave ride</td><td>Detects wave rides based on speed and movement.</td><td>Records additional motion data for later analysis.</td><td>No wave ride counting on the watch.</td></tr>
+      <tr><td>Surfing: Wave riding</td><td>Detects wave rides based on speed and movement.</td><td>Records additional motion data for later analysis.</td><td>No wave ride counting on the watch.</td></tr>
     </table>
     <h3>IQ fields and custom pages are not the same</h3>
     <p><b>Custom pages</b> display values live on the watch during recording. <b>IQ fields</b> are also stored in the saved Garmin activity and may appear in Garmin Connect. The web app calculates additional metrics from the FIT file and the recorded motion data.</p>
@@ -294,18 +294,18 @@
     <p>Garmin limits the number of additional IQ fields to 16 per activity. SurfsApp uses some slots itself, for example for motion data and the battery chart. The number of detail modes you enable makes no difference. The IQ field selection shows how many values are selected and how many slots are available. IQ fields that were not saved will not appear in Garmin Connect. SurfsApp analysis is independent of this limit.</p>
     <h2 id="a9">9 Windsurfing: wave rides, jumps, loops and markers</h2>
     <h3>Wave rides</h3>
-    <p>The watch detects wave rides automatically. Under <b>Windsurfing → Mode → Wave ride</b> select Connect, SlideVisu, TurnVisu or Off.</p>
+    <p>The watch detects wave rides automatically. Under <b>Windsurfing → Mode → Wave riding</b> select Connect, SlideVisu, TurnVisu or Off.</p>
     <p>Windsurf wave rides have four settings. <b>SlideVisu</b> remains unchanged from version 0.25.x. <b>TurnVisu</b>, available from watch version 0.26.0, adds high resolution measurement windows for individual turns.</p>
     <table>
       <tr><th>Mode</th><th>Recorded data</th><th>Effect in analysis</th></tr>
       <tr><td><b>Connect</b></td><td>GPS track and normal per second values. The watch counts wave rides and turns.</td><td>Ride and turn counts and metrics. No high resolution turn windows or spatial IMU playback.</td></tr>
-      <tr><td><b>SlideVisu</b></td><td>GPS track and five calibrated board course values per second. Values are quantised in 2 degree steps.</td><td>The web app can compare board course with GPS course and analyse slides during the cutback. No high resolution IMU turn windows are stored.</td></tr>
+      <tr><td><b>SlideVisu</b></td><td>GPS track plus the rotation while riding.</td><td>The web app can compare board course with GPS course and analyse slides during the cutback. The exact movement in every turn is only stored by TurnVisu.</td></tr>
       <tr><td><b>TurnVisu</b></td><td>All SlideVisu data plus acceleration and gyroscope samples in confirmed turn windows.</td><td>Synchronized spatial wave ride view with GPS track, time control and the original 3D model.</td></tr>
       <tr><td><b>Off</b></td><td>No on watch wave ride detection or detailed recording.</td><td>The web app can still derive rides from the GPS track. High resolution turn details are unavailable.</td></tr>
     </table>
     <h3>Jumps</h3>
     <p>A jump is a leap without a loop. SurfsApp calculates the count, estimated height and airtime. Under <b>Windsurfing → Mode → Jump</b> you can choose Connect, Visu or Off.</p>
-    <p><b>Jump threshold</b> sets the minimum height for a jump to be counted. The default is 0.3 m. This allows you to filter out small hops. Height is calculated from motion data and is not a direct altitude measurement.</p>
+    <p><b>Jump from</b> sets the minimum height for a jump to be counted. The default is 0.3 m. This allows you to filter out small hops. Height is calculated from motion data and is not a direct altitude measurement.</p>
     <h3>Loops</h3>
     <p>Loops are recorded separately from regular jumps. The watch distinguishes front loops, back loops and double forwards. If the classification is uncertain, the generic label Loop is used.</p>
     <p><b>Loop Connect</b> counts loops and saves the key metrics. <b>Loop Visu</b> adds measurement data for spatial analysis in the web app.</p>
@@ -344,14 +344,14 @@
     <p>On narrow screens, the sections are available as tabs along the bottom: <b>Sessions</b>, <b>Numbers</b>and<b>Charts</b> In the desktop view, the content is arranged in wider panels. You can switch between the two layouts in the web app.</p>
     <h3>Why some details are missing</h3>
     <p>The web app can analyse the GPS track, speed, time and heart rate even without Visu. High resolution motion data for slides, jumps or loops must be recorded during the session using the appropriate mode. If this data is missing, the web app will not show the corresponding detailed view or will mark it as unavailable.</p>
-    <p>For surfing, ride time, paddling time and sitting time are shown separately. For wing foiling, jump metrics and, with Learning mode enabled, additional arm movement data are available. A detailed downwind analysis is not generated automatically from a standard GPS track.</p>
+    <p>For surfing, ride time, paddling time and sitting time are shown separately. For wing foiling, jump metrics and, with Learning enabled, additional arm movement data are available. A detailed downwind analysis is not generated automatically from a standard GPS track.</p>
     <h2 id="a11">11 Data fields for custom pages</h2>
     <p>The available data fields for custom watch pages depend on the selected sport. This lets you keep the most important metrics in view during your session.</p>
     <table>
       <tr><th>Sport</th><th>Examples of data fields</th></tr>
-      <tr><td><b>Windsurfing</b></td><td>Speed, maximum speed, average speed, heart rate, distance, time, planing, jibes, tacks, wave rides, slides, jumps and loops.</td></tr>
-      <tr><td><b>Wing foiling</b></td><td>Speed, maximum speed, heart rate, distance, time, riding states, manoeuvres and jump metrics.</td></tr>
-      <tr><td><b>Surfing</b></td><td>Speed, maximum speed, heart rate, distance, ride time, paddling time, sitting time and wave metrics.</td></tr>
+      <tr><td><b>Windsurfing</b></td><td>Speed, maximum speed, average speed, heart rate, distance, time, planing, jibes, wave rides, slides and loops.</td></tr>
+      <tr><td><b>Wing foiling</b></td><td>Speed, maximum speed, average speed, heart rate, distance, time, planing and jibes.</td></tr>
+      <tr><td><b>Surfing</b></td><td>Speed, maximum speed, average speed, heart rate, distance and time. Waves and turns are shown on the fixed surf pages.</td></tr>
     </table>
     <p>Select a data field in the custom page configuration. If a value is not available for the selected sport or cannot yet be calculated during the session, the watch displays two dashes instead of a misleading zero.</p>
     <h2 id="a12">12 Supported watches</h2>
@@ -400,7 +400,7 @@
       <tr><td><b>Wing foiling</b></td><td>Riding states, maneuvers and jumps.</td><td>The rotation data of the learning phase.</td></tr>
       <tr><td><b>Surfing</b></td><td>Waves, ride time, paddling time and sitting time.</td><td>Turns, snaps, carves and take-off. Without turns, the trim value is not meaningful.</td></tr>
     </table>
-    <p>If you select TurnVisu anyway, the watch tells you at the start that the session runs without turn recording. On these watches it is best to set Loop to <b>Off</b> and Wave ride to <b>Connect</b>. All other watches in this list have a gyroscope.</p>
+    <p>If you select TurnVisu anyway, the watch tells you at the start that the session runs without turn recording. On these watches it is best to set Loop to <b>Off</b> and Wave riding to <b>Connect</b>. All other watches in this list have a gyroscope.</p>
     <p>The display adapts to the watch screen size. The images in this guide show a round watch with a 260 × 260 pixel display.</p>
     <h2 id="a13">13 Debug log</h2>
     <p>The debug log helps with troubleshooting. During recording, the watch writes short, time-stamped lines to a text file. It does not create this file itself: you create it once on your computer. Without the file nothing is written, but recording still works normally.</p>

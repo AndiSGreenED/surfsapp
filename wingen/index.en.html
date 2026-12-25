@@ -67,45 +67,45 @@
       <figcaption><b>Jumps</b><br>List of detected jumps with height and airtime.</figcaption>
     </figure>
   </div>
-  <p>The downwind feature does not automatically detect downwind runs from GPS data. To mark a specific downwind section for later analysis, enable both <b>Learning mode</b> and <b>Downwind</b> During recording, press BACK at the start of the section and press BACK again at the end. Three short vibrations confirm that the recording has ended. The watch has no separate downwind page because it does not count downwind runs automatically. The web app does not currently provide a dedicated downwind chart view.</p>
+  <p>The downwind feature does not automatically detect downwind runs from GPS data. To mark a specific downwind section for later analysis, enable both <b>Learning</b> and <b>Downwind</b> During recording, press BACK at the start of the section and press BACK again at the end. Three short vibrations confirm that the recording has ended. The watch has no separate downwind page because it does not count downwind runs automatically. The web app does not currently provide a dedicated downwind chart view.</p>
   <p>The Jump list appears as soon as at least one jump has been detected. You can also configure custom pages with the metrics available for wing foiling.</p>
 
   <h2 id="jump">3 Jumps and detail levels</h2>
   <p>SurfsApp can detect jumps while wing foiling and save their count and key metrics in the session. A jump is an event with a detected flight phase. The displayed height is calculated from the watch's motion data and is not a direct altitude measurement.</p>
-  <p>Under <b>Wing Foiling → Mode → Jump</b> select the required detail level:</p>
+  <p>Under <b>Wing → Mode → Jump</b> select the required detail level:</p>
   <table>
     <tr><th>Setting</th><th>What is recorded</th><th>Best suited for</th></tr>
     <tr><td><b>Off</b></td><td>No jump detection. GPS, speed, distance and heart rate continue to be recorded as normal.</td><td>When you do not need jump analysis.</td></tr>
     <tr><td><b>Connect</b></td><td>Jumps are detected and counted. Metrics such as count, height and airtime are available for the session.</td><td>A clear jump summary without additional motion details.</td></tr>
     <tr><td><b>Visu</b></td><td>As with Connect, but additional motion data is saved for more detailed analysis in the SurfsApp web app.</td><td>When you want to examine individual jumps in more detail.</td></tr>
   </table>
-  <p><b>Jump threshold</b> sets the minimum height at which a jump is counted. The default is 0.3 m. A higher value filters out smaller hops.</p>
+  <p><b>Jump from</b> sets the minimum height at which a jump is counted. The default is 0.3 m. A higher value filters out smaller hops.</p>
   <p>Select Visu before starting the session if you want to review the additional details later. The watch needs more storage and may take longer to write the jump data when saving. Without Visu, missing motion details cannot later be reconstructed from the standard GPS track.</p>
 
   <h2 id="einstellungen">4 Wing foiling settings</h2>
   <p>On watches with five buttons, open Settings by holding UP. On the vívoactive 4, select <b>Settings</b> on the home screen. Then select <b>Wing foiling</b>.</p>
   <table>
     <tr><th>Menu</th><th>Setting</th><th>Function</th></tr>
-    <tr><td><b>Mode</b></td><td>Learning mode</td><td>Records additional data about arm movement. When the relevant measurements are available, you can later view them over time in the web app under <b>Wing Foiling Learning Mode</b> . This option is not required for a standard wing foiling session.</td></tr>
-    <tr><td><b>Mode</b></td><td>Downwind</td><td>Enables the downwind feature. Together with Learning mode, you can mark a downwind section during recording by pressing BACK at the beginning and end. There is no automatic GPS based count.</td></tr>
+    <tr><td><b>Mode</b></td><td>Learning</td><td>Records additional data about arm movement. When the relevant measurements are available, you can later view them over time in the web app under <b>Wing Foiling Learning Mode</b> . This option is not required for a standard wing foiling session.</td></tr>
+    <tr><td><b>Mode</b></td><td>Downwind</td><td>Enables the downwind feature. Together with Learning, you can mark a downwind section during recording by pressing BACK at the beginning and end. There is no automatic GPS based count.</td></tr>
     <tr><td><b>Mode</b></td><td>Jump</td><td>Selects Off, Connect or Visu. This setting determines whether and how jumps are recorded.</td></tr>
-    <tr><td><b>Defaults</b></td><td>Resume speed</td><td>The speed at which recording resumes after an automatic pause. Default: 5.5 km/h.</td></tr>
+    <tr><td><b>Defaults</b></td><td>Riding above</td><td>The speed at which recording resumes after an automatic pause. Default: 5.5 km/h.</td></tr>
     <tr><td><b>Defaults</b></td><td>Planing threshold</td><td>The speed from which time is counted as planing. Default: 11 km/h.</td></tr>
-    <tr><td><b>Defaults</b></td><td>Jump threshold</td><td>Minimum height for jump detection. Only shown when Jump is enabled. Default: 0.3 m.</td></tr>
+    <tr><td><b>Defaults</b></td><td>Jump from</td><td>Minimum height for jump detection. Only shown when Jump is enabled. Default: 0.3 m.</td></tr>
     <tr><td><b>Defaults</b></td><td>Pause below</td><td>For automatic pause, the speed below which a pause can begin. Default: 5 km/h.</td></tr>
     <tr><td><b>Defaults</b></td><td>Pause after</td><td>How long speed must remain below the threshold before recording pauses automatically. Default: 15 seconds.</td></tr>
     <tr><td><b>Pages</b></td><td>Page 1 and Page 2</td><td>Enable custom display pages, choose a layout and select data fields.</td></tr>
     <tr><td><b>IQ Fields</b></td><td>Connect IQ metrics</td><td>Select which additional metrics are saved in the Garmin activity.</td></tr>
   </table>
   <h3>Automatic or manual pause</h3>
-  <p>Pause control applies to windsurfing and wing foiling. With <b>Automatic</b> recording pauses when speed remains below <b>Pause below</b> for longer than the configured time. As soon as <b>Resume speed</b> is reached again, recording resumes. With <b>Manual</b> you control pausing and resuming yourself via the action menu.</p>
+  <p>Pause control applies to windsurfing and wing foiling. With <b>Automatic</b> recording pauses when speed remains below <b>Pause below</b> for longer than the configured time. As soon as <b>Riding above</b> is reached again, recording resumes. With <b>Manual</b> you control pausing and resuming yourself via the action menu.</p>
   <p>Surfing uses manual pause only. Wing foiling settings do not affect the Surfing sport mode.</p>
-  <p class="note">You can switch Jump between Connect and Visu during a recording if Jump was on at the start. Changes to speed thresholds and pause thresholds only take effect in the next session. If the watch displays “Applies to next session”, the current recording remains unchanged.</p>
+  <p class="note">You can switch Jump between Connect and Visu during a recording if Jump was on at the start. Changes to speed thresholds and pause thresholds only take effect in the next session. If the watch displays “Change applies from next session”, the current recording remains unchanged.</p>
 
   <h2 id="felder">5 Custom pages and IQ fields</h2>
   <h3>Custom pages</h3>
   <p>You can configure two custom pages for wing foiling. Each page offers a layout with one to six cells. In each cell, choose a metric such as speed, maximum speed, heart rate, distance, time or an available wing foiling metric.</p>
-  <p>Open <b>Wing Foiling → Pages → Page 1</b> or <b>Page 2</b>. Turn <b>Active</b> on, choose a <b>Layout</b> and use <b>Field assignment</b> to set the content of each cell. These pages apply only to wing foiling.</p>
+  <p>Open <b>Wing → Pages → Page 1</b> or <b>Page 2</b>. Turn <b>Active</b> on, choose a <b>Layout</b> and use <b>Cells</b> to set the content of each cell. These pages apply only to wing foiling.</p>
   <h3>IQ Fields</h3>
   <p>Custom pages and IQ fields serve different purposes. Custom pages display live values on the watch. IQ fields additionally save selected metrics in the Garmin activity so they are available in Garmin Connect. Depending on your selection, these may include speed, manoeuvres, riding states and jump metrics.</p>
   <p>SurfsApp calculates many metrics independently from the recorded GPS and motion data. The IQ field selection therefore mainly determines which additional values Garmin Connect receives directly.</p>
@@ -119,7 +119,7 @@
     <tr><td><b>Map</b></td><td>View the GPS track and speed overlaid on the map. Markers help you find specific locations again.</td></tr>
     <tr><td><b>Numbers</b></td><td>Time, distance, speed, heart rate, personal bests and wing foiling metrics.</td></tr>
     <tr><td><b>Charts</b></td><td>Review speed and other available measurements over time.</td></tr>
-    <tr><td><b>Wing Foiling Learning Mode</b></td><td>For suitable recordings with Learning mode enabled, additional arm movement measurements are available as a time series.</td></tr>
+    <tr><td><b>Wing Foiling Learning Mode</b></td><td>For suitable recordings with Learning enabled, additional arm movement measurements are available as a time series.</td></tr>
     <tr><td><b>Jump analysis</b></td><td>For a session recorded with Jump Visu, additional motion data for individual jumps can be examined.</td></tr>
   </table>
   <p>On narrow screens, use the tabs at the bottom to switch between Sessions, Numbers and Charts. On a larger screen, these sections are available in the full desktop view. You can switch between the two layouts.</p>
@@ -127,13 +127,13 @@
 
   <h2 id="faq">7 Tips and troubleshooting</h2>
   <h3>The watch shows no downwind runs</h3>
-  <p>The watch does not count downwind runs automatically and has no separate page for them. With <b>Learning mode</b> and <b>Downwind</b> enabled, you can mark a section yourself with BACK.</p>
+  <p>The watch does not count downwind runs automatically and has no separate page for them. With <b>Learning</b> and <b>Downwind</b> enabled, you can mark a section yourself with BACK.</p>
   <h3>No jump was detected</h3>
-  <p>Check whether Jump is set to Connect or Visu. Also check <b>Jump threshold</b>. A higher minimum value filters out smaller jumps. After your next recording, check the list on the watch and the metrics in the web app.</p>
+  <p>Check whether Jump is set to Connect or Visu. Also check <b>Jump from</b>. A higher minimum value filters out smaller jumps. After your next recording, check the list on the watch and the metrics in the web app.</p>
   <h3>Detailed data for a jump is missing</h3>
   <p>Check whether Jump was set to Visu. If you only switched to Visu during the recording, motion data is available from that moment. Connect provides the count and metrics, but not the complete motion data required for detailed analysis.</p>
   <h3>A setting does not change during recording</h3>
-  <p>Some settings are tied to the start of a recording, for example speed and pause thresholds, or turning Jump on if it was off at the start. If the watch displays “Applies to next session”, the new value will only be used the next time recording starts.</p>
+  <p>Some settings are tied to the start of a recording, for example speed and pause thresholds, or turning Jump on if it was off at the start. If the watch displays “Change applies from next session”, the new value will only be used the next time recording starts.</p>
 
   <p class="foot"><a href="../?lang=en">Back to the SurfsApp home page</a> · <a href="../anleitung/index.en.html">General user guide</a> · <a href="../surfen/index.en.html">Surfing guide</a></p>
   <script>
