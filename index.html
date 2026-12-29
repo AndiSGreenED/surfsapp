@@ -39,7 +39,7 @@ header b{font:700 26px/1 var(--display)}
 .btn.p{background:var(--sail);border-color:var(--sail);color:#1d0d04}
 .btn.p:hover{background:#ffa073}
 .media{display:block;width:100%;background:var(--surface);border:1px solid var(--line);border-radius:18px;object-fit:cover}
-.hero .media{aspect-ratio:16/10;box-shadow:0 30px 70px #0008}
+.hero .media{aspect-ratio:16/9;box-shadow:0 30px 70px #0008}
 section{padding-block:0 64px}
 section>h2{font-size:clamp(30px,4vw,42px);margin-bottom:22px}
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
@@ -242,7 +242,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 22px}
     document.querySelectorAll("[data-i18n-aria-label]").forEach(e => e.setAttribute("aria-label", text[e.dataset.i18nAriaLabel]));
     document.querySelectorAll("[data-img-en]").forEach(e => { e.src = lang === "en" ? e.dataset.imgEn : e.dataset.imgDe; });
     document.querySelectorAll("video[data-clip]").forEach(v => {
-      const src = "lite/media/" + v.dataset.clip + (lang === "en" ? "-en" : "") + ".mp4?v=435";
+      const src = "lite/media/" + v.dataset.clip + (lang === "en" ? "-en" : "") + ".mp4?v=436";
       if (v.getAttribute("src") !== src) { v.src = src; if (v.dataset.seen) v.play().catch(() => {}); }
     });
     const switcher = document.querySelector(".language-switch");
