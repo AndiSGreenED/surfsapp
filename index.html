@@ -3,39 +3,68 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta property="og:title" content="SurfsApp"><meta property="og:description" content="Free Garmin watch app for windsurf, wing and surf. Your moves in 3D."><meta property="og:image" content="https://andisgreened.github.io/surfsapp/lite/media/3d-loop.jpg">
 <title>SurfsApp: Windsurfen, Wingen und Surfen</title>
 <meta name="description" content="SurfsApp für Windsurfen, Wingen und Surfen auf der Garmin Uhr. Bedienungsanleitungen, Web App und Werkzeuge.">
 <link rel="icon" href="favicon.png?v=3">
 <meta name="surfsapp-build" content="0.26.0">
 <style>
+@font-face{font-family:'Barlow';font-weight:400;font-display:swap;src:url(fonts/Barlow-400.woff2) format('woff2')}
+@font-face{font-family:'Barlow';font-weight:500;font-display:swap;src:url(fonts/Barlow-500.woff2) format('woff2')}
+@font-face{font-family:'Barlow';font-weight:600;font-display:swap;src:url(fonts/Barlow-600.woff2) format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-weight:600;font-display:swap;src:url(fonts/BarlowCondensed-600.woff2) format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-weight:700;font-display:swap;src:url(fonts/BarlowCondensed-700.woff2) format('woff2')}
+/* Farben und Schriften wie die dunkle Web App */
+:root{--bg:#07141e;--surface:#0d1f2c;--foam:#12293a;--fg:#e4eef3;--muted:#8aa5b4;--line:#1c3443;--sea:#4fb3e3;--sail:#ff8a52;--display:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;color-scheme:dark}
 *{box-sizing:border-box}
-body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#fff;background:linear-gradient(160deg,#04122b 0%,#06306b 55%,#0a5cc9 100%);min-height:100vh;display:flex;flex-direction:column}
-main{flex:1;width:100%;max-width:900px;margin:0 auto;padding:3.5rem 1.4rem 2.5rem;text-align:center}
-.language-switch{position:absolute;top:18px;right:max(16px,calc((100vw - 900px)/2 + 22px));display:flex;gap:3px;padding:4px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);border-radius:999px}
-.language-switch button{min-width:42px;padding:7px 10px;border:0;border-radius:999px;background:transparent;color:#d7e8ff;font:600 .85rem system-ui,-apple-system,"Segoe UI",sans-serif;cursor:pointer}
-.language-switch button[aria-pressed="true"]{background:#fff;color:#06306b}
-.language-switch button:focus-visible{outline:2px solid #fff;outline-offset:3px}
-.hero-visual{display:flex;align-items:center;justify-content:center;gap:clamp(8px,2vw,22px);margin:0 auto 1rem}
-.hero-visual img{display:block;object-fit:contain;filter:drop-shadow(0 14px 22px rgba(0,0,0,.38))}
-.hero-visual .wing-art{width:min(22vw,205px);height:auto;transform:translateY(12px)}
-.hero-visual .icon{width:min(20vw,170px);height:auto}
-.hero-visual .surf-art{width:min(19vw,180.5px);height:auto;transform:translateY(12px)}
-h1{font-size:3rem;margin:1rem 0 .2rem;letter-spacing:.5px}
-.tag{font-size:1.2rem;color:#a8cbff;margin:0 0 2.4rem}
-h2.section-title{text-align:left;font-size:1.35rem;margin:2rem 0 .85rem;color:#fff}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1rem;text-align:left}
-.card{display:block;text-decoration:none;color:#fff;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:1.2rem 1.3rem;transition:.15s}
-a.card:hover{background:rgba(255,255,255,.17);transform:translateY(-2px)}
-.card h3{margin:0 0 .4rem;font-size:1.18rem}
-.card p{margin:0;color:#cfe2ff;line-height:1.48}
-.support{margin:2rem 0 0;text-align:left;background:rgba(255,255,255,.1);border:1px solid rgba(168,203,255,.35);border-radius:14px;padding:1.2rem 1.35rem;line-height:1.55;color:#e8f2ff}
-.support strong{color:#fff}
-.support a{color:#fff;font-weight:700}
-footer{text-align:center;padding:1.2rem;color:#8fb2e6;font-size:.85rem}
-@media(max-width:560px){main{padding:4.2rem 1rem 2rem}.hero-visual{gap:6px}.hero-visual .wing-art,.hero-visual .surf-art{width:28vw;max-width:150px;transform:translateY(8px)}.hero-visual .surf-art{width:26.6vw;max-width:142.5px}.hero-visual .icon{width:28vw;max-width:150px}h1{font-size:2.5rem}.tag{font-size:1.05rem}}
-
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(1100px 620px at 78% -80px,#123a52 0%,transparent 70%),var(--bg);color:var(--fg);font:400 18px/1.5 Barlow,system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:1120px;margin:0 auto;padding-inline:20px}
+a{color:var(--sea)}
+:focus-visible{outline:2px solid var(--sail);outline-offset:3px}
+h1,h2,h3{font-family:var(--display);font-weight:700;line-height:1.08;margin:0;text-wrap:balance}
+header{display:flex;align-items:center;gap:12px;padding-block:18px}
+header .icon{width:48px;height:48px;object-fit:contain}
+header b{font:700 26px/1 var(--display)}
+.language-switch{margin-left:auto;display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--surface)}
+.language-switch button{min-width:46px;min-height:40px;border:0;background:transparent;color:var(--fg);font:600 16px Barlow,sans-serif;cursor:pointer}
+.language-switch button[aria-pressed="true"]{background:var(--sea);color:var(--bg)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:44px;align-items:center;padding-block:36px 64px}
+.hero h1{font-size:clamp(42px,6.2vw,72px)}
+.hero h1 span{display:block;color:var(--sail)}
+.lead{font-size:20px;color:#c4d5de;margin:20px 0 28px;max-width:34em}
+.actions{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;min-height:50px;padding:10px 20px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--fg);font-weight:600;text-decoration:none}
+.btn:hover{border-color:var(--sea)}
+.btn.p{background:var(--sail);border-color:var(--sail);color:#1d0d04}
+.btn.p:hover{background:#ffa073}
+.media{display:block;width:100%;background:var(--surface);border:1px solid var(--line);border-radius:18px;object-fit:cover}
+.hero .media{aspect-ratio:16/10;box-shadow:0 30px 70px #0008}
+section{padding-block:0 64px}
+section>h2{font-size:clamp(30px,4vw,42px);margin-bottom:22px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.card{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px;color:var(--fg);text-decoration:none}
+a.card{transition:border-color .15s,transform .15s}
+a.card:hover{border-color:var(--sea);transform:translateY(-3px)}
+.card h3{font-size:27px;margin-bottom:8px}
+.card p{margin:0;color:var(--muted)}
+.step .pic{height:300px;margin:-22px -22px 20px;border-radius:17px 17px 0 0;background:var(--foam);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.step .pic img{width:238px;height:238px;object-fit:contain}
+.step .pic video{width:100%;height:100%;object-fit:cover;object-position:left top}
+.step .pic.phone video{width:196px;height:auto;align-self:flex-start;margin-top:22px;border-radius:20px;border:4px solid #05101a}
+.sport .art{background:linear-gradient(180deg,#cfe6ef,#7fc3d8);border-radius:17px 17px 0 0;margin:-22px -22px 0;height:200px;display:flex;align-items:center;justify-content:center}
+.sport h3{margin-top:18px}
+.sport img{max-width:100%;height:auto;object-fit:contain;filter:drop-shadow(0 6px 8px #0b2a3a55)}
+.wing-art{width:190px}.surf-art{width:166px}.sport .windsurf-art{width:160px;height:160px}
+.support{background:var(--foam);border:1px solid var(--line);border-radius:18px;padding:24px;margin-bottom:56px;color:#c4d5de}
+.support strong{display:block;font:700 25px/1.15 var(--display);color:var(--fg);margin-bottom:8px}
+footer{border-top:1px solid var(--line);color:var(--muted);padding-block:22px 34px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 22px}
+@media(max-width:860px){.hero{grid-template-columns:1fr;gap:30px;padding-block:18px 48px}.grid{grid-template-columns:1fr}section{padding-bottom:48px}.sport{display:grid;grid-template-columns:104px 1fr;column-gap:16px;align-items:center}.sport .art{height:100%;margin:0;border-radius:12px;grid-row:1/3}.sport h3{margin-top:0}.sport h3{align-self:end}.sport p{align-self:start}.sport .art img{width:92px;height:auto}}
+@media(max-width:420px){.actions .btn{width:100%;justify-content:center}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 /* Keep the raster artwork on the HTML image element. The vector masks carry only alpha geometry. */
-.hero-visual .wing-art{
+.wing-art{
   -webkit-mask-image:url("wingfoiler-mask.svg?v=1");
   -webkit-mask-size:100% 100%;
   -webkit-mask-position:center;
@@ -46,7 +75,7 @@ footer{text-align:center;padding:1.2rem;color:#8fb2e6;font-size:.85rem}
   mask-position:center;
   mask-repeat:no-repeat;
 }
-.hero-visual .surf-art{
+.surf-art{
   -webkit-mask-image:url("surferin-mask.svg?v=1");
   -webkit-mask-size:100% 100%;
   -webkit-mask-position:center;
@@ -58,7 +87,7 @@ footer{text-align:center;padding:1.2rem;color:#8fb2e6;font-size:.85rem}
   mask-repeat:no-repeat;
 }
 
-.hero-visual .icon{
+.icon{
   -webkit-mask-image:url("symbol-hand-gap-mask.svg?v=1");
   -webkit-mask-size:100% 100%;
   -webkit-mask-position:center;
@@ -72,50 +101,70 @@ footer{text-align:center;padding:1.2rem;color:#8fb2e6;font-size:.85rem}
 </style>
 </head>
 <body>
-<div class="language-switch" role="group" aria-label="Sprache wählen" data-i18n-aria="languageLabel">
+<header class="wrap">
+<img class="icon" src="symbol.png?v=3" alt="SurfsApp Symbol" data-i18n-alt="logoAlt"><b>SurfsApp</b>
+<div class="language-switch" role="group" aria-label="Sprache wählen">
   <button type="button" data-language="de" aria-pressed="true">DE</button>
   <button type="button" data-language="en" aria-pressed="false">EN</button>
 </div>
-<main>
-<div class="hero-visual" aria-label="Wingen, SurfsApp und Surfen">
-<img class="wing-art" src="wingfoiler.webp?v=6" alt="Wingfoiler über einer türkisfarbenen Welle">
-<img class="icon" src="symbol.png?v=3" alt="SurfsApp Symbol" data-i18n-alt="logoAlt">
-<img class="surf-art" src="surferin.webp?v=6" alt="Surferin in einer türkisfarbenen Welle">
+</header>
+<main class="wrap">
+<div class="hero">
+<div><h1 lang="en"><span data-i18n="heroA" style="color:inherit"></span><span data-i18n="heroB"></span></h1>
+<p data-i18n="lead" class="lead"></p>
+<div class="actions"><a class="btn p" href="https://apps.garmin.com/de-DE/apps/f1c9bf66-4bc0-49df-823f-111ad1dbce83" data-link-de="https://apps.garmin.com/de-DE/apps/f1c9bf66-4bc0-49df-823f-111ad1dbce83" data-link-en="https://apps.garmin.com/en-US/apps/f1c9bf66-4bc0-49df-823f-111ad1dbce83" data-i18n="getApp"></a><a class="btn" href="lite/" data-link-de="lite/" data-link-en="lite/index.en.html" data-i18n="seeWeb"></a></div></div>
+<video class="media" data-clip="3d-loop" poster="lite/media/3d-loop.jpg?v=435" muted loop playsinline preload="none" data-i18n-aria-label="clipLoop"></video>
 </div>
-<h1>SurfsApp</h1>
-<p class="tag" data-i18n="tagline">Windsurfen, Wingen und Surfen auf der Garmin Uhr</p>
-
-<h2 class="section-title" data-i18n="manualHeading">Bedienungsanleitung</h2>
-<div class="cards">
-<a class="card" href="anleitung/" data-link-de="anleitung/" data-link-en="anleitung/index.en.html"><h3 data-i18n="windsurfTitle">Windsurfen</h3><p data-i18n="windsurfDescription">Aufnahme, Einstellungen, Live Seiten, Gleiten, Halsen, Wellenritte, Jumps und Loops.</p></a>
-<a class="card" href="wingen/" data-link-de="wingen/" data-link-en="wingen/index.en.html"><h3 data-i18n="wingTitle">Wingen</h3><p data-i18n="wingDescription">Wingfoil Sessions, Fahrzustände, Manöver, Jumps und die sportartspezifische Auswertung.</p></a>
-<a class="card" href="surfen/" data-link-de="surfen/" data-link-en="surfen/index.en.html"><h3 data-i18n="surfTitle">Surfen</h3><p data-i18n="surfDescription">Wellen, Turns, Snaps, Carves und Trim, dazu deine Aufsteh-Quote. Mit Auswertung in der Web App.</p></a>
+<section><h2 data-i18n="howHeading"></h2>
+<div class="grid">
+<div class="card step"><div class="pic"><img data-img-de="anleitung/img/Live_00.png" data-img-en="anleitung/img/Live_00-en.png" src="anleitung/img/Live_00.png" alt="" loading="lazy"></div><h3 data-i18n="step1"></h3><p data-i18n="step1Text"></p></div>
+<div class="card step"><div class="pic"><video class="" data-clip="vollansicht" poster="lite/media/vollansicht.jpg?v=435" muted loop playsinline preload="none" data-i18n-aria-label="clipWeb"></video></div><h3 data-i18n="step2"></h3><p data-i18n="step2Text"></p></div>
+<div class="card step"><div class="pic phone"><video class="" data-clip="handy-loop" poster="lite/media/handy-loop.jpg?v=435" muted loop playsinline preload="none" data-i18n-aria-label="clipPhone"></video></div><h3 data-i18n="step3"></h3><p data-i18n="step3Text"></p></div>
+</div></section>
+<section id="anleitung"><h2 data-i18n="manualHeading"></h2>
+<div class="grid">
+<a class="card sport" href="anleitung/" data-link-de="anleitung/" data-link-en="anleitung/index.en.html"><div class="art"><img class="windsurf-art" src="favicon.png?v=3" alt=""></div><h3 data-i18n="windsurfTitle"></h3><p data-i18n="windsurfDescription"></p></a>
+<a class="card sport" href="wingen/" data-link-de="wingen/" data-link-en="wingen/index.en.html"><div class="art"><img class="wing-art" src="wingfoiler.webp?v=6" alt=""></div><h3 data-i18n="wingTitle"></h3><p data-i18n="wingDescription"></p></a>
+<a class="card sport" href="surfen/" data-link-de="surfen/" data-link-en="surfen/index.en.html"><div class="art"><img class="surf-art" src="surferin.webp?v=6" alt=""></div><h3 data-i18n="surfTitle"></h3><p data-i18n="surfDescription"></p></a>
+</div></section>
+<section><h2 data-i18n="toolsHeading"></h2>
+<div class="grid">
+<a class="card" href="lite/" data-link-de="lite/" data-link-en="lite/index.en.html"><h3 data-i18n="previewTitle"></h3><p data-i18n="previewDescription"></p></a>
+<a class="card" href="lite/#zugang" data-link-de="lite/#zugang" data-link-en="lite/index.en.html#zugang"><h3 data-i18n="accessTitle"></h3><p data-i18n="accessDescription"></p></a>
+<a class="card" href="https://andisgreened.github.io/Fit-Privacy-Cleaner/" data-link-de="https://andisgreened.github.io/Fit-Privacy-Cleaner/release-1.2.9/?lang=de&release=1.2.9" data-link-en="https://andisgreened.github.io/Fit-Privacy-Cleaner/release-1.2.9/index.en.html?release=1.2.9"><h3>FIT Privacy Cleaner</h3><p data-i18n="cleanerDescription"></p></a>
+</div></section>
+<div class="support">
+<strong data-i18n="supportHeading"></strong>
+<span data-i18n="supportText"></span> <a href="https://andisgreened.github.io/Fit-Privacy-Cleaner/" data-link-de="https://andisgreened.github.io/Fit-Privacy-Cleaner/release-1.2.9/?lang=de&release=1.2.9" data-link-en="https://andisgreened.github.io/Fit-Privacy-Cleaner/release-1.2.9/index.en.html?release=1.2.9">FIT Privacy Cleaner</a><span data-i18n="supportTextEnd"></span>
 </div>
-
-<h2 class="section-title" data-i18n="toolsHeading">Web App und Werkzeuge</h2>
-<div class="cards">
-<a class="card" href="lite/" data-link-de="lite/" data-link-en="lite/index.en.html"><h3 data-i18n="previewTitle">Web App Einblick</h3><p data-i18n="previewDescription">Vollansicht und Handyansicht mit Beispielen der Auswertung kennenlernen.</p></a>
-<a class="card" href="lite/#zugang" data-link-de="lite/#zugang" data-link-en="lite/index.en.html#zugang"><h3 data-i18n="accessTitle">Zugang</h3><p data-i18n="accessDescription">Persönlichen Zugang zur SurfsApp Web App anfragen. Die Auswertung ist nur nach Freigabe erreichbar.</p></a>
-<a class="card" href="https://andisgreened.github.io/Fit-Privacy-Cleaner/" data-link-de="https://andisgreened.github.io/Fit-Privacy-Cleaner/release-1.2.9/?lang=de&release=1.2.9" data-link-en="https://andisgreened.github.io/Fit-Privacy-Cleaner/release-1.2.9/index.en.html?release=1.2.9"><h3>FIT Privacy Cleaner</h3><p data-i18n="cleanerDescription">FIT Dateien prüfen und bei Bedarf Standort, Herzfrequenz, Leistung, Kadenz oder eigene App Felder entfernen.</p></a>
-</div>
-
-<section class="support">
-<strong data-i18n="supportHeading">SurfsApp weiterentwickeln und neue Funktionen ermöglichen</strong><br>
-<span data-i18n="supportText">Du möchtest die Weiterentwicklung unterstützen oder vermisst eine bestimmte Funktion? Bereinigte FIT Dateien aus echten Sessions helfen dabei, sportartspezifische Funktionen zu verbessern und neue Features zu entwickeln, zum Beispiel die Erkennung spezieller Manöver. Entferne persönliche Informationen vorab mit dem</span>
-<a href="https://andisgreened.github.io/Fit-Privacy-Cleaner/" data-link-de="https://andisgreened.github.io/Fit-Privacy-Cleaner/release-1.2.9/?lang=de&release=1.2.9" data-link-en="https://andisgreened.github.io/Fit-Privacy-Cleaner/release-1.2.9/index.en.html?release=1.2.9">FIT Privacy Cleaner</a><span data-i18n="supportTextEnd">. Die bereinigte FIT Datei kannst du direkt im Cleaner an die SurfsApp Entwicklung senden.</span>
-</section>
 </main>
-<footer data-i18n="footer">SurfsApp ist kostenlos.</footer>
+<footer><div class="wrap"><span data-i18n="footer"></span><a href="https://surfsapp.pages.dev/datenschutz.html" data-i18n="privacy"></a></div></footer>
 <script>
 (() => {
   const translations = {
     de: {
+      heroA: "Don't tell them.",
+      heroB: "Show them.",
+      lead: "SurfsApp ist eine kostenlose App für Garmin-Uhren. Sie zeichnet deine Sessions beim Windsurfen, Wingen und Surfen auf und zeigt deine Moves in 3D.",
+      getApp: "Kostenlos im Connect IQ Store",
+      seeWeb: "Web App ansehen",
+      howHeading: "Vom Wasser aufs Handy",
+      step1: "Aufzeichnen",
+      step1Text: "Die Uhr zeigt Tempo, Halsen, Wellenritte, Jumps und Loops schon auf dem Wasser.",
+      step2: "Auswerten",
+      step2Text: "Die Web App zeigt Karte, Verläufe und jeden Move im Detail.",
+      step3: "Teilen",
+      step3Text: "Schick deinen besten Move per WhatsApp oder direkt an Freunde in SurfsApp.",
+      manualHeading: "Anleitungen",
+      clipLoop: "Loop in 3D",
+      clipWeb: "SurfsApp Web App",
+      clipPhone: "Loop in 3D am Handy",
+      privacy: "Datenschutz",
       pageTitle: "SurfsApp: Windsurfen, Wingen und Surfen",
       pageDescription: "SurfsApp für Windsurfen, Wingen und Surfen auf der Garmin Uhr. Bedienungsanleitungen, Web App und Werkzeuge.",
       languageLabel: "Sprache wählen",
       logoAlt: "SurfsApp Symbol",
       tagline: "Windsurfen, Wingen und Surfen auf der Garmin Uhr",
-      manualHeading: "Bedienungsanleitung",
       windsurfTitle: "Windsurfen",
       windsurfDescription: "Aufnahme, Einstellungen, Live Seiten, Gleiten, Halsen, Wellenritte, Jumps und Loops.",
       wingTitle: "Wingen",
@@ -134,6 +183,22 @@ footer{text-align:center;padding:1.2rem;color:#8fb2e6;font-size:.85rem}
       footer: "SurfsApp ist kostenlos."
     },
     en: {
+      heroA: "Don't tell them.",
+      heroB: "Show them.",
+      lead: "SurfsApp is a free app for Garmin watches. It records your windsurf, wing and surf sessions and shows your moves in 3D.",
+      getApp: "Free in the Connect IQ Store",
+      seeWeb: "See the web app",
+      howHeading: "From the water to your phone",
+      step1: "Record",
+      step1Text: "Your watch shows speed, jibes, wave rides, jumps and loops while you are still on the water.",
+      step2: "Analyse",
+      step2Text: "The web app shows the map, charts and every move in detail.",
+      step3: "Share",
+      step3Text: "Send your best move via WhatsApp or straight to friends in SurfsApp.",
+      clipLoop: "Loop in 3D",
+      clipWeb: "SurfsApp web app",
+      clipPhone: "Loop in 3D on a phone",
+      privacy: "Privacy",
       pageTitle: "SurfsApp: Windsurfing, Wing Foiling and Surfing",
       pageDescription: "SurfsApp for windsurfing, wing foiling and surfing on your Garmin watch. User guides, web app and tools.",
       languageLabel: "Choose language",
@@ -174,6 +239,12 @@ footer{text-align:center;padding:1.2rem;color:#8fb2e6;font-size:.85rem}
       const key = element.dataset.i18nAlt;
       if (Object.prototype.hasOwnProperty.call(text, key)) element.alt = text[key];
     });
+    document.querySelectorAll("[data-i18n-aria-label]").forEach(e => e.setAttribute("aria-label", text[e.dataset.i18nAriaLabel]));
+    document.querySelectorAll("[data-img-en]").forEach(e => { e.src = lang === "en" ? e.dataset.imgEn : e.dataset.imgDe; });
+    document.querySelectorAll("video[data-clip]").forEach(v => {
+      const src = "lite/media/" + v.dataset.clip + (lang === "en" ? "-en" : "") + ".mp4?v=435";
+      if (v.getAttribute("src") !== src) { v.src = src; if (v.dataset.seen) v.play().catch(() => {}); }
+    });
     const switcher = document.querySelector(".language-switch");
     if (switcher) switcher.setAttribute("aria-label", text.languageLabel);
     document.querySelectorAll("[data-link-en]").forEach(link => {
@@ -213,6 +284,14 @@ footer{text-align:center;padding:1.2rem;color:#8fb2e6;font-size:.85rem}
     button.addEventListener("click", () => setLanguage(button.dataset.language));
   });
   setLanguage(initialLanguage, false);
+  // Clips laden und laufen nur, solange sie zu sehen sind
+  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if ("IntersectionObserver" in window && !calm) {
+    const io = new IntersectionObserver(list => list.forEach(({ target: v, isIntersecting }) => {
+      if (isIntersecting) { v.dataset.seen = "1"; v.play().catch(() => {}); } else { delete v.dataset.seen; v.pause(); }
+    }), { threshold: .15 });
+    document.querySelectorAll("video[data-clip]").forEach(v => io.observe(v));
+  } else document.querySelectorAll("video[data-clip]").forEach(v => { v.controls = true; });
 })();
 </script>
 <script>
